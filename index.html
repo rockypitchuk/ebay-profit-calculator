@@ -40,8 +40,6 @@
   select,input[type="number"],input[type="text"]{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
   select:focus,input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
   .flag{font-size:22px;line-height:1}
-  .note-api{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px;margin:14px 0 18px}
-  .note-api strong{color:var(--ink)}
   /* layout */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
   @media (max-width:820px){.grid{grid-template-columns:1fr}}
@@ -94,24 +92,45 @@
   .be-out{background:var(--surface2);border-radius:10px;padding:12px}
   .be-out .v{font-family:"DM Mono",monospace;font-size:24px;font-weight:500}
   .be-out .k{font-size:12.5px;color:var(--muted);margin-top:2px}
-  /* tables section */
-  details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin-top:16px;box-shadow:var(--shadow)}
-  summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;display:flex;align-items:center}
-  details table td:first-child{font-family:inherit}
-  details table td:last-child{font-family:"DM Mono",monospace}
+  /* about view */
+  .about-link{font-size:13.5px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
+  .about-link:hover{text-decoration:underline}
+  .about-sec{margin-bottom:24px}
+  .about-sec h2{font-size:17px;margin:0 0 8px;font-weight:900}
+  .about-sec p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+  .about-sec p strong{color:var(--ink)}
+  .about-sec a{color:var(--blue)}
+  .about-sec table td:first-child{font-family:inherit}
+  .about-sec table td:last-child{font-family:"DM Mono",monospace}
   .foot{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.6}
   .foot a{color:var(--blue)}
   .hidden{display:none !important}
   .pill{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+  /* saved calculations */
+  .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;padding:9px 14px;cursor:pointer}
+  .btn-primary{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-sm{padding:6px 10px;font-size:12.5px;min-height:32px}
+  .btn-danger{color:var(--red)}
+  .save-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .save-msg{font-size:13px;color:var(--muted)}
+  .saved-item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:11px 2px}
+  .saved-item:first-child{border-top:0}
+  .saved-item .nm{font-weight:700;font-size:14px}
+  .saved-item .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .saved-item .acts{display:flex;gap:6px;flex:none}
+  .saved-empty{font-size:13.5px;color:var(--muted);margin:0}
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <div id="viewCalc">
   <div class="top">
     <div>
       <h1>eBay Profit Calculator<span class="ebay-dots" aria-hidden="true"><i style="background:#e53238"></i><i style="background:#0064d2"></i><i style="background:#f5af02"></i><i style="background:#86b817"></i></span></h1>
       <p class="sub">Work out what you actually keep after eBay fees, postage and your costs — before you list. UK fees by default, switch to US any time.</p>
+      <p style="margin:8px 0 0"><a class="about-link" href="#about">About</a></p>
     </div>
     <div class="market-box">
       <label for="marketplace">Marketplace</label>
@@ -124,8 +143,6 @@
       </div>
     </div>
   </div>
-
-  <p class="note-api"><strong>About the “API” question:</strong> eBay doesn’t offer a public profit-calculator API — every calculator embeds eBay’s published fee tables and does the maths itself, which is what this page does. The tables below are eBay’s current published rates (checked 1 Dec 2026). If you later connect a real eBay account, the Finances API can reconcile actual payouts after a sale.</p>
 
   <div class="grid">
     <!-- INPUTS -->
@@ -144,6 +161,7 @@
 
         <div class="field">
           <label for="category">Category <span class="why" id="catRateLabel"></span></label>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Final Value Fee (FVF)</div>
           <select id="category"></select>
         </div>
 
@@ -163,6 +181,15 @@
       <section class="card" style="margin-top:16px" aria-labelledby="h-money">
         <h2 id="h-money"><span class="step">2</span>The sale &amp; your costs</h2>
         <p class="hint">eBay charges its percentage on the <strong>total</strong> the buyer pays — item price <em>plus</em> the postage you charge them.</p>
+
+        <div class="field">
+          <label for="productName">Product name</label>
+          <input type="text" id="productName" maxlength="80" placeholder="e.g. Vintage denim jacket" autocomplete="off">
+        </div>
+        <div class="save-row" style="margin-bottom:13px">
+          <button type="button" id="saveCalcBtn" class="btn btn-primary">Save calculation</button>
+          <span class="save-msg" id="saveMsg" aria-live="polite"></span>
+        </div>
 
         <div class="row2">
           <div class="field">
@@ -257,16 +284,41 @@
     </section>
   </div>
 
-  <details>
-    <summary id="feeTableTitle">Fee table being used — eBay UK, business sellers</summary>
-    <div id="feeTable"></div>
-    <p class="foot" id="feeTableNote" style="margin-top:10px"></p>
-  </details>
+  <section class="card" id="savedSection" style="margin-top:16px" aria-labelledby="h-saved">
+    <h2 id="h-saved">Saved calculations</h2>
+    <p class="hint">Saved on this device only, in this browser. They don’t sync to other devices.</p>
+    <p class="hint hidden" id="storageNote">Saving is unavailable in this browser mode (for example private browsing) — the calculator still works, but calculations can’t be saved here.</p>
+    <div id="savedList"></div>
+    <div style="margin-top:12px"><button type="button" id="clearSavedBtn" class="btn">Clear all saved</button></div>
+  </section>
 
-  <p class="foot">
-    <strong>How the maths works:</strong> Total sale = item price + postage charged (+ sales tax eBay collects, US). Final value fee = category rate on that total, with tiered rates applied to the portion in each band where eBay publishes tiers. UK business sales add a per-order fee (30p up to £10, 40p above) and a 0.35% regulatory operating fee. UK private sellers pay no final value, per-order or regulatory fee (vehicles excluded); the buyer pays a separate Buyer Protection fee, which doesn’t come out of your payout. Promoted Listings, when used, are charged on the total sale. Estimates only — optional listing upgrades, shop subscriptions, insertion fees beyond free allowances, refunds and disputes aren’t included.<br>
-    Sources: eBay’s published selling-fee pages for the UK and US, checked 1 Dec 2026 — US: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay Seller Center — Seller fees</a>; UK rates as published on eBay.co.uk “Fees for business sellers” and “Fees for private sellers”.
-  </p>
+  </div><!-- /viewCalc -->
+
+  <div id="viewAbout" class="hidden">
+    <p style="margin:0 0 14px"><a class="about-link" href="#">← Back to calculator</a></p>
+    <h1 style="font-size:clamp(24px,4vw,32px);margin:0 0 20px">About this calculator</h1>
+
+    <section class="about-sec">
+      <h2>About the “API” question</h2>
+      <p>eBay doesn’t offer a public profit-calculator API — every calculator embeds eBay’s published fee tables and does the maths itself, which is what this page does. The tables below are eBay’s current published rates (checked 1 Dec 2026). If you later connect a real eBay account, the Finances API can reconcile actual payouts after a sale.</p>
+    </section>
+
+    <section class="about-sec">
+      <h2>How the maths works</h2>
+      <p>Total sale = item price + postage charged (+ sales tax eBay collects, US). Final value fee = category rate on that total, with tiered rates applied to the portion in each band where eBay publishes tiers. UK business sales add a per-order fee (30p up to £10, 40p above) and a 0.35% regulatory operating fee. UK private sellers pay no final value, per-order or regulatory fee (vehicles excluded); the buyer pays a separate Buyer Protection fee, which doesn’t come out of your payout. Promoted Listings, when used, are charged on the total sale. Estimates only — optional listing upgrades, shop subscriptions, insertion fees beyond free allowances, refunds and disputes aren’t included.</p>
+    </section>
+
+    <section class="about-sec">
+      <h2 id="feeTableTitle">Fee table being used — eBay UK, business sellers</h2>
+      <div id="feeTable"></div>
+      <p id="feeTableNote" style="margin-top:10px"></p>
+    </section>
+
+    <section class="about-sec">
+      <h2>Sources</h2>
+      <p>eBay’s published selling-fee pages for the UK and US, checked 1 Dec 2026 — US: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay Seller Center — Seller fees</a>; UK rates as published on eBay.co.uk “Fees for business sellers” and “Fees for private sellers”.</p>
+    </section>
+  </div>
 </div>
 
 <script>
@@ -488,7 +540,90 @@
     buildCategories(); buildFeeTable(); render();
   }
 
+  /* ---------- Saved calculations (on-device only, localStorage) ---------- */
+  var SAVE_KEY = "ebay-calc-saved-v1";
+  function storageAvailable(){ try { var t="__ebay_calc_test__"; localStorage.setItem(t,"1"); localStorage.removeItem(t); return true; } catch(e){ return false; } }
+  function loadSaved(){ try { var raw=localStorage.getItem(SAVE_KEY); if(!raw) return []; var arr=JSON.parse(raw); return Array.isArray(arr)?arr:[]; } catch(e){ return []; } }
+  function persistSaved(list){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
+  function fmtSaved(v, s){ if(v===null||v===undefined||isNaN(v)) return "—"; return (v<0?"−":"")+s+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function collectInputs(){
+    return { market:state.market, ukSeller:state.ukSeller, category:$("category").value, vatOnFees:$("vatOnFees").checked, international:$("international").checked, price:num("price"), shipCharged:num("shipCharged"), itemCost:num("itemCost"), postageCost:num("postageCost"), packaging:num("packaging"), otherCosts:num("otherCosts"), promoted:num("promoted"), salesTax:num("salesTax"), targetProfit:num("targetProfit") };
+  }
+  function currentResultsSnapshot(){
+    var r=calc(num("price"), num("shipCharged"));
+    return { netProfit:r.profit, margin:r.revenue>0?(r.profit/r.revenue*100):0, roi:r.costs>0?(r.profit/r.costs*100):0, ebayFees:r.ebayFees, breakEven:solvePrice(0), targetPrice:solvePrice(num("targetProfit")), currency:sym() };
+  }
+  function saveCalculation(){
+    if(!storageAvailable()) return;
+    var name=$("productName").value.trim();
+    if(!name){ $("saveMsg").textContent="Enter a product name first."; $("productName").focus(); return; }
+    var list=loadSaved();
+    list.unshift({ id:String(Date.now())+"-"+Math.floor(Math.random()*100000), name:name, date:new Date().toISOString(), inputs:collectInputs(), results:currentResultsSnapshot() });
+    if(!persistSaved(list)){ $("saveMsg").textContent="Couldn’t save — storage is full or unavailable."; return; }
+    $("saveMsg").textContent="Saved “"+name+"”.";
+    $("productName").value="";
+    renderSaved();
+  }
+  function renderSaved(){
+    var listEl=$("savedList"); if(!listEl) return;
+    listEl.innerHTML="";
+    if(!storageAvailable()){ var p0=document.createElement("p"); p0.className="saved-empty"; p0.textContent="No saved calculations."; listEl.appendChild(p0); return; }
+    var list=loadSaved();
+    if(!list.length){ var e=document.createElement("p"); e.className="saved-empty"; e.textContent="No saved calculations yet."; listEl.appendChild(e); return; }
+    list.forEach(function(item){
+      var res=item.results||{};
+      var wrap=document.createElement("div"); wrap.className="saved-item";
+      var info=document.createElement("div");
+      var nm=document.createElement("div"); nm.className="nm"; nm.textContent=item.name||"Untitled product"; info.appendChild(nm);
+      var meta=document.createElement("div"); meta.className="meta";
+      var d=""; try { d=new Date(item.date).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}); } catch(err){ d=""; }
+      meta.textContent=fmtSaved(res.netProfit, res.currency||"£")+" net profit · "+(isNaN(res.margin)?"—":res.margin.toFixed(1)+"%")+" margin"+(d?" · "+d:"");
+      info.appendChild(meta);
+      wrap.appendChild(info);
+      var acts=document.createElement("div"); acts.className="acts";
+      var loadBtn=document.createElement("button"); loadBtn.type="button"; loadBtn.className="btn btn-sm"; loadBtn.textContent="Load"; loadBtn.setAttribute("data-action","load"); loadBtn.setAttribute("data-id",item.id); acts.appendChild(loadBtn);
+      var delBtn=document.createElement("button"); delBtn.type="button"; delBtn.className="btn btn-sm btn-danger"; delBtn.textContent="Delete"; delBtn.setAttribute("data-action","delete"); delBtn.setAttribute("data-id",item.id); acts.appendChild(delBtn);
+      wrap.appendChild(acts);
+      listEl.appendChild(wrap);
+    });
+  }
+  function loadCalculation(id){
+    var item=loadSaved().filter(function(x){ return x.id===id; })[0];
+    if(!item) return;
+    var inp=item.inputs||{};
+    $("marketplace").value=inp.market||"UK";
+    state.market=inp.market||"UK";
+    state.ukSeller=inp.ukSeller||"business";
+    $("segPrivate").setAttribute("aria-pressed", state.ukSeller==="private"?"true":"false");
+    $("segBusiness").setAttribute("aria-pressed", state.ukSeller==="business"?"true":"false");
+    applyMarket();
+    if(inp.category) $("category").value=inp.category;
+    $("vatOnFees").checked=!!inp.vatOnFees;
+    $("international").checked=!!inp.international;
+    ["price","shipCharged","itemCost","postageCost","packaging","otherCosts","promoted","salesTax","targetProfit"].forEach(function(k){ if(inp[k]!==undefined && inp[k]!==null) $(k).value=inp[k]; });
+    $("productName").value=item.name||"";
+    render();
+    $("saveMsg").textContent="Loaded “"+(item.name||"")+"”.";
+    window.scrollTo(0,0);
+  }
+  function deleteCalculation(id){ persistSaved(loadSaved().filter(function(x){ return x.id!==id; })); renderSaved(); }
+  function initSaved(){
+    var ok=storageAvailable();
+    $("storageNote").classList.toggle("hidden", ok);
+    $("saveCalcBtn").disabled=!ok;
+    $("clearSavedBtn").disabled=!ok;
+    renderSaved();
+  }
+
   // events
+  $("saveCalcBtn").addEventListener("click", saveCalculation);
+  $("clearSavedBtn").addEventListener("click", function(){ persistSaved([]); $("saveMsg").textContent="All saved calculations cleared."; renderSaved(); });
+  $("savedList").addEventListener("click", function(ev){
+    var btn=ev.target.closest ? ev.target.closest("button[data-action]") : null;
+    if(!btn) return;
+    if(btn.getAttribute("data-action")==="load") loadCalculation(btn.getAttribute("data-id"));
+    if(btn.getAttribute("data-action")==="delete") deleteCalculation(btn.getAttribute("data-id"));
+  });
   $("marketplace").addEventListener("change", applyMarket);
   $("segPrivate").addEventListener("click", function(){ state.ukSeller="private"; $("segPrivate").setAttribute("aria-pressed","true"); $("segBusiness").setAttribute("aria-pressed","false"); applyMarket(); });
   $("segBusiness").addEventListener("click", function(){ state.ukSeller="business"; $("segBusiness").setAttribute("aria-pressed","true"); $("segPrivate").setAttribute("aria-pressed","false"); applyMarket(); });
@@ -496,7 +631,18 @@
     $(id).addEventListener("input", render); $(id).addEventListener("change", render);
   });
 
+  // view switching: calculator <-> about (hash-based, so Back works)
+  function syncView(){
+    var about = location.hash === "#about";
+    $("viewCalc").classList.toggle("hidden", about);
+    $("viewAbout").classList.toggle("hidden", !about);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", syncView);
+
   applyMarket();
+  initSaved();
+  syncView();
 })();
 </script>
 </body>
