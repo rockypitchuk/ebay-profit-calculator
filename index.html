@@ -5,150 +5,330 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>eBay Profit Calculator — UK &amp; US</title>
+<title>eBay Profit Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef0ec; --ink:#191c1a; --muted:#5c665f; --line:#dde1db;
-    --blue:#0064d2; --blue-ink:#ffffff; --green:#0a7a42; --green-bg:#e6f4ec; --red:#c81e1e; --red-bg:#fdecec;
-    --amber:#9a6a00; --amber-bg:#fdf3d7; --yellow:#f5af02; --chip:#e8ece8;
-    --radius:14px; --shadow:0 1px 3px rgba(20,30,20,.07), 0 8px 24px rgba(20,30,20,.05);
+    --bg:#FAF7F2; --surface:#FFFFFF; --surface2:#F2EBE0; --ink:#1C1917; --muted:#6E6459; --line:#E6DCCB;
+    --brand:#FF5C1A; --brand-dark:#E04A0C; --brand-ink:#BC3F0A; --brand-bright:#FF7A3D; --brand-tint:#FDEEE2; --on-accent:#251203;
+    --link:#BC3F0A;
+    --panel:#211B14; --panel-ink:#FAF5EC; --panel-muted:#B8AB98;
+    --loss:#B3402A; --loss-bright:#F0765C; --loss-tint:#F9E9E2; --warn:#8A6100; --warn-bright:#E8B34B; --warn-tint:#F7ECD2;
+    --fee:#B3402A; --cost:#AE8A54; --post:#7A6A58; --profit-bar:#FF5C1A;
+    --radius:20px; --shadow:0 1px 2px rgba(35,28,20,.05), 0 16px 40px -18px rgba(35,28,20,.16);
+    --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#121514; --surface:#1c201e; --surface2:#252a27; --ink:#eef1ee; --muted:#a7b0a8; --line:#333a36;
-      --blue:#4d9be6; --blue-ink:#0b1520; --green:#3ecf7f; --green-bg:#14301f; --red:#ff7a6b; --red-bg:#3a1d1a;
-      --amber:#f0c24b; --amber-bg:#332a10; --chip:#2a302c; --shadow:0 1px 3px rgba(0,0,0,.4);
+      --bg:#16130F; --surface:#221C15; --surface2:#2C251B; --ink:#F3EDE3; --muted:#AB9E8C; --line:#3A3226;
+      --brand:#FF6B2C; --brand-dark:#FF8A50; --brand-ink:#FF9A5C; --brand-bright:#FF8A50; --brand-tint:#38220F;
+      --link:#FF9A5C;
+      --panel:#100D09; --panel-ink:#F7F1E6; --panel-muted:#A79B88;
+      --loss:#E0654B; --loss-tint:#3A1E12; --warn:#F0BC4E; --warn-tint:#33270E;
+      --fee:#D96A4A; --cost:#C2A06B; --post:#9A8672; --profit-bar:#FF6B2C;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 16px 40px -18px rgba(0,0,0,.55);
     }
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
-  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:36px}
-  .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 48px}
-  /* header */
-  .top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
-  h1{font-size:clamp(26px,4.5vw,38px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em}
-  h1 .ebay-dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
-  h1 .ebay-dots i{width:9px;height:9px;border-radius:50%;display:block}
-  .sub{color:var(--muted);margin:6px 0 0;font-size:15px;max-width:56ch}
-  .market-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;box-shadow:var(--shadow);min-width:230px}
-  .market-box label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-  .market-row{display:flex;gap:8px;align-items:center}
-  select,input[type="number"],input[type="text"]{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
-  select:focus,input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-  .flag{font-size:22px;line-height:1}
-  /* layout */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  @media (max-width:820px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
-  .card h2{font-size:15px;margin:0 0 4px;font-weight:900;letter-spacing:.01em}
-  .card h2 .step{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;align-items:center;justify-content:center;margin-right:7px;vertical-align:-4px}
-  .card .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
-  .field{margin-bottom:13px}
-  .field label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:5px}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;scroll-padding-bottom:110px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:44px}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 16px 64px}
+  @media (min-width:760px){.wrap{padding:0 24px 64px}}
+  /* sticky header */
+  .site-head{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line)}
+  @supports (backdrop-filter: blur(1px)){
+    .site-head{background:color-mix(in srgb, var(--surface) 84%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  }
+  .site-head .in{max-width:1140px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:14px}
+  @media (min-width:760px){.site-head .in{padding:0 24px}}
+  .wordmark{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .dots{display:inline-flex;gap:3px}
+  .dots i{width:8px;height:8px;border-radius:50%;display:block}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .head-link{color:var(--link);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;padding:10px 2px}
+  .head-link:hover{text-decoration:underline}
+  .save-tool{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 15px;cursor:pointer;min-height:44px;transition:border-color .15s ease}
+  .save-tool .star{font-size:17px;line-height:1;color:var(--muted)}
+  .save-tool.saved .star{color:var(--brand)}
+  .save-tool:hover{border-color:var(--brand)}
+  .seg{display:flex;background:var(--surface2);border-radius:999px;padding:3px;gap:3px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:38px;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+  .mp-head{display:none}
+  @media (min-width:761px){.mp-head{display:flex}}
+  .mp-hero{display:none;margin-top:18px;max-width:340px}
+  @media (max-width:760px){.mp-hero{display:flex}.save-tool .txt{display:none}}
+  /* hero — dark statement panel */
+  .hero{margin-top:18px;background:var(--panel);color:var(--panel-ink);border-radius:26px;padding:36px 32px 32px}
+  @media (max-width:760px){.hero{padding:28px 20px 24px;border-radius:22px}}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-bright);margin:0 0 10px}
+  h1{font-family:var(--serif);font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.015em;color:var(--panel-ink)}
+  .hero .sub{color:var(--panel-muted);margin:12px 0 0;font-size:16.5px;max-width:58ch;line-height:1.6}
+  .draft-pill{display:inline-block;background:var(--warn-tint);color:var(--warn);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;margin-left:10px}
+  @media (prefers-color-scheme: dark){.draft-pill{color:var(--warn-bright)}}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;font-weight:600}
+  .trust a{color:var(--panel-ink);text-decoration:none;display:inline-flex;gap:7px;align-items:center;padding:6px 0}
+  .trust a:hover{text-decoration:underline}
+  .trust .ck{color:var(--brand-bright);font-weight:900}
+  .hero .seg{background:rgba(255,255,255,.13)}
+  .hero .seg button{color:#CFC4B2}
+  .hero .seg button[aria-pressed="true"]{background:var(--panel-ink);color:#1C1917;box-shadow:none}
+  .hero .save-msg{color:var(--panel-muted)}
+  /* cards & layout */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  @media (max-width:760px){.card{padding:18px}}
+  .card h2{font-size:16px;margin:0 0 4px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+  .card h2 .step{display:inline-flex;width:23px;height:23px;border-radius:50%;background:var(--brand);color:var(--on-accent);font-size:12.5px;font-weight:800;align-items:center;justify-content:center;margin-right:8px;vertical-align:-5px}
+  .card .hint{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start;margin-top:18px}
+  @media (max-width:860px){.calc-grid{grid-template-columns:1fr}}
+  .stack{display:flex;flex-direction:column;gap:18px}
+  .results{position:sticky;top:76px}
+  @media (max-width:860px){.results{position:static}}
+  .tag-new{display:inline-block;background:var(--brand-tint);color:var(--brand-ink);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;margin-left:6px;vertical-align:2px}
+  .tag-unique{display:inline-block;background:var(--brand);color:var(--on-accent);border-radius:999px;padding:3px 11px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  /* fields */
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin-bottom:6px;line-height:1.4}
   .field label .why{font-weight:400;color:var(--muted);font-size:12px;text-align:right}
+  select,input[type="number"],input[type="text"],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;transition:border-color .15s ease, box-shadow .15s ease}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-tint)}
   .money{position:relative}
-  .money span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
-  .money input{padding-left:26px;font-family:"DM Mono",ui-monospace,monospace;font-size:16px}
+  .money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+  .money input{padding-left:27px;font-family:var(--mono);font-weight:500;font-size:16px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:480px){.row2{grid-template-columns:1fr}}
-  .toggle{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer}
-  .toggle input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue);flex:none}
+  .toggle{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:11px 13px;margin-bottom:10px;cursor:pointer}
+  .toggle input{width:20px;height:20px;margin-top:1px;accent-color:var(--brand);flex:none}
   .toggle b{font-size:13.5px;display:block}
-  .toggle small{color:var(--muted);font-size:12.5px;display:block}
-  .seg{display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:3px}
-  .seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;border-radius:8px;padding:8px 6px;cursor:pointer;min-height:38px}
-  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
-  /* results */
-  .results{position:sticky;top:12px}
-  @media (max-width:820px){.results{position:static}}
-  .verdict{border-radius:12px;padding:16px;text-align:center;margin-bottom:14px}
-  .verdict.win{background:var(--green-bg)} .verdict.loss{background:var(--red-bg)} .verdict.flat{background:var(--amber-bg)}
-  .verdict .lab{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-  .verdict .big{font-family:"DM Mono",ui-monospace,monospace;font-size:clamp(34px,7vw,46px);font-weight:500;line-height:1.1;margin:2px 0}
-  .verdict .per{font-size:13.5px;opacity:.85}
-  .verdict.win .big{color:var(--green)} .verdict.loss .big{color:var(--red)} .verdict.flat .big{color:var(--amber)}
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-  .kpi{background:var(--surface2);border-radius:10px;padding:10px 8px;text-align:center}
-  .kpi .v{font-family:"DM Mono",monospace;font-weight:500;font-size:16px}
-  .kpi .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
-  .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--surface2);margin:6px 0 8px}
-  .bar i{display:block;height:100%}
-  .bar .b-profit{background:#2fae5f}.bar .b-fees{background:#e53238}.bar .b-costs{background:#f5af02}.bar .b-post{background:#0064d2}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:14px}
-  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+  .toggle small{color:var(--muted);font-size:12.5px;display:block;line-height:1.45}
+  .rate-chip{display:inline-block;background:var(--brand-tint);color:var(--brand-ink);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;font-family:var(--mono)}
+  .adv-toggle{cursor:pointer;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;min-height:44px;width:100%;background:none;border:0;color:var(--ink);font-family:inherit;text-align:left;padding:0}
+  .adv-toggle .chev{margin-left:auto;color:var(--muted);transition:transform .12s ease}
+  .adv-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .details-body{margin-top:10px}
+  /* buttons */
+  .btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px;transition:border-color .15s ease, background-color .15s ease}
+  .btn-primary{background:var(--brand);border-color:var(--brand);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+  .btn:hover{border-color:var(--brand)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-sm{padding:6px 14px;font-size:13px;min-height:36px}
+  .btn-danger{color:var(--loss)}
+  .text-link{background:none;border:0;color:var(--link);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:8px 4px;text-decoration:underline;min-height:44px}
+  /* verdict + results — dark statement panel in both themes */
+  .verdict{border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:14px;background:var(--panel);color:var(--panel-ink)}
+  .verdict .lab{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--panel-muted)}
+  .verdict .big{font-family:var(--mono);font-size:clamp(42px,8vw,58px);font-weight:600;line-height:1.08;margin:4px 0 2px;letter-spacing:-.02em}
+  .verdict .per{font-size:13.5px;color:var(--panel-muted)}
+  .verdict.win .big{color:var(--brand-bright)} .verdict.loss .big{color:var(--loss-bright)} .verdict.flat .big{color:var(--warn-bright)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .kpi{background:var(--surface2);border-radius:14px;padding:12px 8px;text-align:center}
+  .kpi .v{font-family:var(--mono);font-weight:600;font-size:18px}
+  .kpi .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
+  .bar-title{font-size:13px;font-weight:800;margin:0 0 6px}
+  .bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--surface2);margin:0 0 8px}
+  .bar i{display:block;height:100%;cursor:pointer}
+  .bar .b-profit{background:var(--profit-bar)}.bar .b-fees{background:var(--fee)}.bar .b-costs{background:var(--cost)}.bar .b-post{background:var(--post)}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:14px}
+  .legend button{display:inline-flex;align-items:center;gap:6px;background:none;border:1.5px solid transparent;border-radius:999px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;padding:6px 9px;min-height:36px}
+  .legend button i{width:10px;height:10px;border-radius:3px;display:block}
+  .legend button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:700}
   table{width:100%;border-collapse:collapse;font-size:14px}
   table td,table th{padding:7px 2px;border-bottom:1px solid var(--line);vertical-align:top}
-  table td:last-child,table th:last-child{text-align:right;font-family:"DM Mono",monospace;white-space:nowrap}
+  table td:last-child,table th:last-child{text-align:right;font-family:var(--mono);white-space:nowrap;font-weight:500}
+  table th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:left;font-family:inherit}
+  table th:last-child{text-align:right;font-family:inherit}
   table tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-weight:800;padding-top:10px}
   table tr.sub td{color:var(--muted);font-size:13px}
-  .fee-name small{display:block;color:var(--muted);font-size:12px}
-  /* breakeven */
+  table tr.dim td{opacity:.3}
+  table tr.exp td{font-size:13px;color:var(--muted);background:var(--surface2);font-family:inherit;white-space:normal;text-align:left;line-height:1.55}
+  .fee-name small{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+  .qbtn{display:inline-flex;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:800;align-items:center;justify-content:center;cursor:pointer;margin-left:6px;vertical-align:-3px;padding:0;min-height:20px}
+  .qbtn:hover{border-color:var(--brand);color:var(--brand)}
+  .neg{color:var(--loss)}
+  /* break-even + scenarios */
   .be-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:520px){.be-grid{grid-template-columns:1fr}}
-  .be-out{background:var(--surface2);border-radius:10px;padding:12px}
-  .be-out .v{font-family:"DM Mono",monospace;font-size:24px;font-weight:500}
-  .be-out .k{font-size:12.5px;color:var(--muted);margin-top:2px}
-  /* about view */
-  .about-link{font-size:13.5px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
-  .about-link:hover{text-decoration:underline}
-  .about-sec{margin-bottom:24px}
-  .about-sec h2{font-size:17px;margin:0 0 8px;font-weight:900}
-  .about-sec p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0 0 10px}
-  .about-sec p strong{color:var(--ink)}
-  .about-sec a{color:var(--blue)}
-  .about-sec table td:first-child{font-family:inherit}
-  .about-sec table td:last-child{font-family:"DM Mono",monospace}
-  .foot{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.6}
-  .foot a{color:var(--blue)}
-  .hidden{display:none !important}
-  .pill{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
-  /* saved calculations */
-  .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;padding:9px 14px;cursor:pointer}
-  .btn-primary{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn-sm{padding:6px 10px;font-size:12.5px;min-height:32px}
-  .btn-danger{color:var(--red)}
-  .save-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .be-out{background:var(--surface2);border-radius:14px;padding:13px}
+  .be-out .v{font-family:var(--mono);font-size:25px;font-weight:600}
+  .be-out .k{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .scen-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .scen{flex:1;min-width:100px;background:var(--surface2);border:1.5px solid transparent;border-radius:14px;padding:10px;text-align:center;cursor:pointer;font:inherit;transition:border-color .15s ease}
+  .scen .p{font-size:12.5px;color:var(--muted);font-weight:700}
+  .scen .v{font-family:var(--mono);font-weight:600;font-size:16px}
+  .scen.cur{border-color:var(--brand);background:var(--brand-tint)}
+  button.scen:hover{border-color:var(--brand)}
+  /* autofill card */
+  .autofill{background:var(--brand-tint);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px;margin-top:18px}
+  @media (max-width:760px){.autofill{padding:20px}}
+  .autofill h2{font-family:var(--serif);font-size:clamp(23px,3.4vw,29px);margin:0 0 4px;font-weight:600;letter-spacing:-.015em}
+  .autofill .hint{font-size:14px;color:var(--ink);opacity:.8;margin:0 0 14px;line-height:1.55;max-width:68ch}
+  .lookup-row{display:flex;gap:10px;flex-wrap:wrap}
+  .lookup-row input{flex:1;min-width:220px;background:var(--surface)}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .examples .ex-label{font-size:12.5px;color:var(--ink);opacity:.7;font-weight:700}
+  .ex-chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;font:inherit;font-size:13px;font-weight:600;padding:7px 13px;cursor:pointer;min-height:38px;transition:border-color .15s ease}
+  .ex-chip:hover{border-color:var(--brand)}
+  .demo-note{display:inline-block;background:var(--warn-tint);color:var(--warn);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;margin-top:14px}
+  @media (prefers-color-scheme: dark){.demo-note{color:var(--warn-bright)}}
+  .range-wrap{margin-top:16px;background:var(--surface);border-radius:16px;padding:18px}
+  .range-track{position:relative;height:14px;background:var(--surface2);border-radius:7px;margin:26px 4px 8px}
+  .range-fill{position:absolute;top:0;height:100%;background:var(--brand);opacity:.45;border-radius:7px}
+  .range-median{position:absolute;top:-6px;width:4px;height:26px;background:var(--brand-dark);border-radius:2px;transform:translateX(-50%)}
+  .range-median::after{content:"median";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--brand-dark);text-transform:uppercase;letter-spacing:.05em}
+  .range-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:14px;font-weight:500}
+  .range-labels .mid{color:var(--brand-dark);font-weight:700}
+  .range-meta{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .amber-note{background:var(--warn-tint);color:var(--warn);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-top:10px}
+  @media (prefers-color-scheme: dark){.amber-note{color:var(--warn-bright)}}
+  .lookup-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  /* saved cards */
+  .saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .saved-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+  .saved-card .nm{font-weight:800;font-size:14.5px}
+  .saved-card .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:14px;font-weight:500;margin:8px 0 4px}
+  .saved-card .badge.win{background:var(--brand-tint);color:var(--brand-ink)}
+  .saved-card .badge.loss{background:var(--loss-tint);color:var(--loss)}
+  .saved-card .meta{font-size:12.5px;color:var(--muted)}
+  .saved-card .acts{display:flex;gap:6px;margin-top:10px}
+  .saved-empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted);font-size:14px;text-align:center}
   .save-msg{font-size:13px;color:var(--muted)}
-  .saved-item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:11px 2px}
-  .saved-item:first-child{border-top:0}
-  .saved-item .nm{font-weight:700;font-size:14px}
-  .saved-item .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
-  .saved-item .acts{display:flex;gap:6px;flex:none}
-  .saved-empty{font-size:13.5px;color:var(--muted);margin:0}
+  /* bulk */
+  textarea{font-family:var(--mono);font-size:13.5px;line-height:1.55;resize:vertical}
+  .bulk-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .bulk-scroll{overflow-x:auto}
+  .bulk-scroll table{min-width:520px}
+  /* sections */
+  .section{margin-top:36px}
+  .section > h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);margin:0 0 6px;font-weight:600;letter-spacing:-.015em}
+  .section > p.lede{color:var(--muted);font-size:14.5px;margin:0 0 14px;max-width:72ch;line-height:1.65}
+  .section > p.lede a, .foot a, .card p a{color:var(--link)}
+  .parity td:first-child{font-weight:600}
+  .parity td:last-child{font-family:inherit;text-align:left;white-space:normal}
+  .parity td:nth-child(2){white-space:nowrap}
+  .parity th:last-child{text-align:left}
+  .yes{color:var(--brand-ink);font-weight:800}
+  .no{color:var(--muted)}
+  .partial{color:var(--warn);font-weight:700}
+  @media (prefers-color-scheme: dark){.partial{color:var(--warn-bright)}}
+  .log-table td:first-child{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+  .plan-list{margin:0;padding-left:20px;font-size:14.5px;line-height:1.75}
+  .plan-list li::marker{color:var(--muted)}
+  .plan-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media (max-width:760px){.plan-cols{grid-template-columns:1fr}}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .swatch{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .swatch .chip-color{height:52px}
+  .swatch .meta{padding:8px 10px;font-size:12.5px}
+  .swatch .meta b{display:block;font-size:13px}
+  .swatch .meta span{color:var(--muted);font-family:var(--mono);font-size:12px}
+  .type-spec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+  .type-spec .big{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+  .type-spec .mono{font-family:var(--mono);font-size:19px;margin-top:6px}
+  .type-spec p{color:var(--muted);font-size:13.5px;margin:8px 0 0;line-height:1.6}
+  pre{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow-x:auto;margin:0;white-space:pre}
+  .api-table td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+  .api-table td:last-child{font-family:inherit;text-align:left;white-space:normal}
+  .foot{font-size:12.5px;color:var(--muted);margin-top:22px;line-height:1.7}
+  .hidden{display:none !important}
+  /* mobile profit bar */
+  .mobile-bar{display:none}
+  @media (max-width:860px){
+    .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;pointer-events:none;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(35,28,20,.12);padding:8px 16px calc(8px + env(safe-area-inset-bottom));align-items:center;gap:12px}
+    .mobile-bar .btn{pointer-events:auto}
+    @supports (backdrop-filter: blur(1px)){.mobile-bar{background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+    .mobile-bar .lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .mobile-bar .fig{font-family:var(--mono);font-size:22px;font-weight:600;line-height:1.1}
+    .mobile-bar .fig.win{color:var(--brand-ink)} .mobile-bar .fig.loss{color:var(--loss)} .mobile-bar .fig.flat{color:var(--warn)}
+    .mobile-bar .btn{margin-left:auto}
+    body{padding-bottom:72px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important}
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "SoftwareApplication"],
+  "name": "eBay Profit Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "description": "Calculates an eBay seller's net profit for eBay UK and eBay US: category final value fees (tiered where eBay publishes tiers), per-order fee, UK regulatory operating fee, VAT on fees, international fee, Promoted Listings, insertion fees, seller-level adjustments (Top Rated Plus 10% discount, Below Standard surcharge), US Store subscription rates, expected returns cost, break-even and target-profit prices. UK private sellers pay no final value fee. Fee rates are eBay's published rates, checked 1 Dec 2026.",
+  "featureList": "Final value fee by category; UK private seller zero fees; seller level adjustments; Store subscription rates; returns modelling; price scenarios; bulk CSV pricing; Simple Delivery auto-pricing; break-even and target price; sold-price autofill (planned)"
+}
+</script>
 </head>
 <body>
-<div class="wrap">
 
-  <div id="viewCalc">
-  <div class="top">
-    <div>
-      <h1>eBay Profit Calculator<span class="ebay-dots" aria-hidden="true"><i style="background:#e53238"></i><i style="background:#0064d2"></i><i style="background:#f5af02"></i><i style="background:#86b817"></i></span></h1>
-      <p class="sub">Work out what you actually keep after eBay fees, postage and your costs — before you list. UK fees by default, switch to US any time.</p>
-      <p style="margin:8px 0 0"><a class="about-link" href="#about">About</a></p>
-    </div>
-    <div class="market-box">
-      <label for="marketplace">Marketplace</label>
-      <div class="market-row">
-        <span class="flag" id="flag" aria-hidden="true">🇬🇧</span>
-        <select id="marketplace" aria-label="Choose marketplace">
-          <option value="UK" selected>United Kingdom — eBay.co.uk (£)</option>
-          <option value="US">United States — eBay.com ($)</option>
-        </select>
+<header class="site-head">
+  <div class="in">
+    <span class="wordmark">Seller tools <span class="dots" aria-hidden="true"><i style="background:#e53238"></i><i style="background:#0064d2"></i><i style="background:#f5af02"></i><i style="background:#86b817"></i></span></span>
+    <div class="head-right">
+      <div class="seg mp-head" role="group" aria-label="Marketplace">
+        <button type="button" class="mp-btn" data-mp="UK" aria-pressed="true">🇬🇧 UK · £</button>
+        <button type="button" class="mp-btn" data-mp="US" aria-pressed="false">🇺🇸 US · $</button>
       </div>
+      <button type="button" class="save-tool" id="saveToolBtn" aria-pressed="false"><span class="star" aria-hidden="true">☆</span><span class="txt">Save this tool</span></button>
+      <a class="head-link" href="#about">About / fees</a>
     </div>
   </div>
+</header>
 
-  <div class="grid">
+<div class="wrap">
+<main id="viewCalc">
+  <section class="hero">
+    <p class="kicker">Free · UK &amp; US · No sign-up</p>
+    <h1>What will you actually keep?</h1>
+    <p class="sub">The eBay profit calculator that shows every fee, checked against eBay’s published rates — before you list. Built for active sellers and people starting a selling business.</p>
+    <div class="trust">
+      <a href="#about"><span class="ck" aria-hidden="true">✓</span> Rates checked 1 Dec 2026</a>
+      <a href="#about"><span class="ck" aria-hidden="true">✓</span> £0 fees for UK private sellers</a>
+      <a href="#about"><span class="ck" aria-hidden="true">✓</span> Matches eBay’s own worked examples</a>
+    </div>
+    <div class="seg mp-hero" role="group" aria-label="Marketplace">
+      <button type="button" class="mp-btn" data-mp="UK" aria-pressed="true">🇬🇧 UK · £</button>
+      <button type="button" class="mp-btn" data-mp="US" aria-pressed="false">🇺🇸 US · $</button>
+    </div>
+    <p class="save-msg" id="saveToolMsg" aria-live="polite" style="margin-top:8px"></p>
+  </section>
+
+  <section class="autofill" aria-labelledby="h-unique">
+    <span class="tag-unique">Only here</span>
+    <h2 id="h-unique" style="margin-top:8px">What will it actually sell for?</h2>
+    <p class="hint">Every other calculator assumes you already know your sale price — the number sellers guess worst. This one looks it up from eBay’s sold listings: the typical price range, how many sold, and how likely it is to sell — then fills the price into the calculator below. No rival web calculator does this end-to-end.</p>
+    <div class="lookup-row">
+      <input type="text" id="demoQuery" placeholder="e.g. iPhone 13 128GB, used — or paste an eBay item ID / URL" autocomplete="off" aria-label="Describe the item, or paste an eBay item ID or URL">
+      <button type="button" class="btn btn-primary" id="demoRun">Check sold prices</button>
+    </div>
+    <div class="examples">
+      <span class="ex-label">Try:</span>
+      <button type="button" class="ex-chip" data-q="nike">Nike Air Force 1 ’07 White UK 9</button>
+      <button type="button" class="ex-chip" data-q="iphone">iPhone 13 128GB unlocked</button>
+      <button type="button" class="ex-chip" data-q="lego">LEGO Millennium Falcon 75192</button>
+      <button type="button" class="ex-chip" data-q="levis">Vintage Levi’s 501 W32 L30</button>
+    </div>
+    <span class="demo-note">Design preview — sample UK data (£) showing how the result will look; the live build queries eBay’s official sold-listings data</span>
+    <div id="demoResult" aria-live="polite"></div>
+    <p style="font-size:12.5px;color:var(--ink);opacity:.65;margin:12px 0 0">How it will work: one small backend endpoint holds the eBay developer credentials, queries the official sold-listings data, caches results per search and returns the summary — no seller login, no scraping. Figures are estimates: the sample size and data date are always shown, because sold data is noisy for rare items.</p>
+  </section>
+
+  <div class="calc-grid">
     <!-- INPUTS -->
-    <div>
+    <div class="stack">
       <section class="card" aria-labelledby="h-seller">
-        <h2 id="h-seller"><span class="step">1</span>Seller &amp; category</h2>
+        <h2 id="h-seller"><span class="step">1</span>You &amp; the item</h2>
         <p class="hint" id="sellerHint">In the UK, who you are matters more than anything: private sellers pay no final value fee at all.</p>
 
         <div class="field" id="ukSellerField">
@@ -160,33 +340,40 @@
         </div>
 
         <div class="field">
-          <label for="category">Category <span class="why" id="catRateLabel"></span></label>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Final Value Fee (FVF)</div>
-          <select id="category"></select>
+          <label for="category">Category <span class="rate-chip" id="catRateLabel"></span></label>
+          <select id="category" aria-label="Category — the final value fee rate is shown next to the label"></select>
         </div>
 
-        <div class="field" id="vatField">
-          <label class="toggle" style="margin:0">
-            <input type="checkbox" id="vatOnFees" checked>
-            <span><b>Add 20% VAT on eBay fees</b><small>UK business fees are quoted ex-VAT. Leave on if you can’t reclaim VAT on fees; turn off if you’re VAT-registered and reclaim it.</small></span>
-          </label>
+        <div class="field hidden" id="usLevelField">
+          <label for="sellerLevel">Seller level <span class="tag-new">New</span></label>
+          <select id="sellerLevel">
+            <option value="standard" selected>Standard / Above Standard</option>
+            <option value="toprated">Top Rated Plus — 10% off the FVF</option>
+            <option value="below">Below Standard — +5% on the FVF</option>
+            <option value="belowinad">Below Standard + very high “not as described” — +6%</option>
+          </select>
         </div>
 
-        <label class="toggle">
-          <input type="checkbox" id="international">
-          <span><b>International sale</b><small id="intlHint">Buyer’s delivery address is outside the UK — adds a 3% international fee (private) / fee applies on top for business.</small></span>
-        </label>
+        <div class="field hidden" id="usStoreField">
+          <label for="storeTier">eBay Store subscription <span class="tag-new">New</span></label>
+          <select id="storeTier">
+            <option value="none" selected>No Store (or Starter — same rates)</option>
+            <option value="basic">Basic Store</option>
+            <option value="premium">Premium Store</option>
+            <option value="anchor">Anchor Store</option>
+          </select>
+        </div>
       </section>
 
-      <section class="card" style="margin-top:16px" aria-labelledby="h-money">
-        <h2 id="h-money"><span class="step">2</span>The sale &amp; your costs</h2>
+      <section class="card" aria-labelledby="h-money">
+        <h2 id="h-money"><span class="step">2</span>The numbers</h2>
         <p class="hint">eBay charges its percentage on the <strong>total</strong> the buyer pays — item price <em>plus</em> the postage you charge them.</p>
 
         <div class="field">
           <label for="productName">Product name</label>
           <input type="text" id="productName" maxlength="80" placeholder="e.g. Vintage denim jacket" autocomplete="off">
         </div>
-        <div class="save-row" style="margin-bottom:13px">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
           <button type="button" id="saveCalcBtn" class="btn btn-primary">Save calculation</button>
           <span class="save-msg" id="saveMsg" aria-live="polite"></span>
         </div>
@@ -200,6 +387,19 @@
             <label for="shipCharged">Postage charged to buyer</label>
             <div class="money"><span class="cur">£</span><input type="number" id="shipCharged" inputmode="decimal" min="0" step="0.01" value="3.99"></div>
           </div>
+        </div>
+
+        <div class="field hidden" id="sdField">
+          <label for="sdBand">Simple Delivery auto-price <span class="tag-new">New</span></label>
+          <select id="sdBand">
+            <option value="">Don’t use — I’ll type the postage</option>
+            <option value="2.70">Large letter — £2.70</option>
+            <option value="2.94">Small parcel, up to 1kg — £2.94</option>
+            <option value="3.38">Small parcel, 1–2kg — £3.38</option>
+            <option value="5.21">Medium parcel, 2–10kg — £5.21</option>
+            <option value="7.19">Large parcel, 10–20kg — £7.19</option>
+          </select>
+          <p class="hint" style="margin:6px 0 0">UK private sellers: since 1 Sep 2026 eBay sets the postage by parcel size and value band — the buyer pays it, and offering free postage deducts the same amount from your proceeds. Bands shown are for items under £75; picking one fills both postage boxes. Source: <a href="https://lockerrules.co.uk/compare/courier-prices-by-weight-2026" target="_blank" rel="noopener" style="color:var(--link)">LockerRules rate card</a>.</p>
         </div>
 
         <div class="row2">
@@ -223,27 +423,54 @@
             <div class="money"><span class="cur">£</span><input type="number" id="otherCosts" inputmode="decimal" min="0" step="0.01" value="0"></div>
           </div>
         </div>
+      </section>
 
-        <div class="row2">
-          <div class="field">
-            <label for="promoted">Promoted Listings <span class="why">% of total sale</span></label>
-            <div class="money"><span>%</span><input type="number" id="promoted" inputmode="decimal" min="0" max="100" step="0.1" value="0" style="padding-left:26px"></div>
+      <section class="card" id="advancedCard">
+        <button type="button" class="adv-toggle" id="advToggle" aria-expanded="false" aria-controls="advancedBody"><span class="step" style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-accent);font-size:12px;align-items:center;justify-content:center">3</span> Boosts &amp; extras <span style="font-weight:400;color:var(--muted);font-size:13px">— advanced</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="details-body hidden" id="advancedBody">
+          <div class="row2">
+            <div class="field">
+              <label for="promoted">Promoted Listings <span class="why">% of total sale</span></label>
+              <div class="money"><span>%</span><input type="number" id="promoted" inputmode="decimal" min="0" max="100" step="0.1" value="0" style="padding-left:26px"></div>
+            </div>
+            <div class="field">
+              <label for="returnRate">Expected returns <span class="tag-new">New</span></label>
+              <div class="money"><span>%</span><input type="number" id="returnRate" inputmode="decimal" min="0" max="100" step="0.5" value="0" style="padding-left:26px"></div>
+            </div>
           </div>
-          <div class="field hidden" id="salesTaxField">
-            <label for="salesTax">Sales tax eBay collects <span class="why">% — US only</span></label>
-            <div class="money"><span>%</span><input type="number" id="salesTax" inputmode="decimal" min="0" max="20" step="0.1" value="0" style="padding-left:26px"></div>
+          <p class="hint" style="margin:-2px 0 12px">Returns: on a return you usually lose the outbound postage, the packaging and any Promoted Listings fee — eBay refunds its selling fees. Enter the % of your sales that come back and that expected loss is spread across every sale.</p>
+          <div class="row2">
+            <div class="field">
+              <label for="insertionFee">Insertion fee per listing <span class="tag-new">New</span></label>
+              <div class="money"><span class="cur">£</span><input type="number" id="insertionFee" inputmode="decimal" min="0" step="0.01" value="0"></div>
+            </div>
+            <div class="field hidden" id="salesTaxField">
+              <label for="salesTax">Sales tax eBay collects <span class="why">% — US only</span></label>
+              <div class="money"><span>%</span><input type="number" id="salesTax" inputmode="decimal" min="0" max="20" step="0.1" value="0" style="padding-left:26px"></div>
+            </div>
           </div>
+          <p class="hint" style="margin:-2px 0 12px">Insertion fee: only beyond your free allowance (UK private: 300/month, then 35p; US: 250/month, then $0.35). Leave at 0 if this listing is inside the allowance.</p>
+          <p class="hint hidden" id="salesTaxHint" style="margin:-2px 0 12px">In the US, eBay works out its % fee on the total <em>including</em> the sales tax it collects from the buyer. If your buyers typically pay ~7–8% tax, enter it to see the true fee — you don’t keep the tax, but you do pay fees on it.</p>
+          <div id="vatField">
+            <label class="toggle">
+              <input type="checkbox" id="vatOnFees" checked>
+              <span><b>Add 20% VAT on eBay fees</b><small>UK business fees are quoted ex-VAT. Leave on if you can’t reclaim VAT on fees; turn off if you’re VAT-registered and reclaim it.</small></span>
+            </label>
+          </div>
+          <label class="toggle" style="margin-bottom:0">
+            <input type="checkbox" id="international">
+            <span><b>International sale</b><small id="intlHint">Buyer’s delivery address is outside the UK — adds a 3% international fee (private) / fee applies on top for business.</small></span>
+          </label>
         </div>
-        <p class="hint hidden" id="salesTaxHint" style="margin:0">In the US, eBay works out its % fee on the total <em>including</em> the sales tax it collects from the buyer. If your buyers typically pay ~7–8% tax, enter it to see the true fee — you don’t keep the tax, but you do pay fees on it.</p>
       </section>
     </div>
 
     <!-- RESULTS -->
-    <section class="card results" aria-labelledby="h-results">
-      <h2 id="h-results"><span class="step">3</span>Your profit</h2>
-      <p class="hint">Updates live as you type.</p>
+    <section class="card results" id="resultsCard" aria-labelledby="h-results">
+      <h2 id="h-results">Your profit</h2>
+      <p class="hint">Updates live as you type — no Calculate button, anywhere.</p>
 
-      <div class="verdict win" id="verdict">
+      <div class="verdict win" id="verdict" aria-live="polite">
         <div class="lab" id="verdictLab">Net profit</div>
         <div class="big" id="netProfit">£0.00</div>
         <div class="per" id="verdictPer"></div>
@@ -255,19 +482,21 @@
         <div class="kpi"><div class="v" id="kFeePct">—</div><div class="k">eBay takes</div></div>
       </div>
 
-      <div class="bar" aria-hidden="true">
-        <i class="b-profit" id="barProfit"></i><i class="b-fees" id="barFees"></i><i class="b-costs" id="barCosts"></i><i class="b-post" id="barPost"></i>
+      <p class="bar-title" id="barTitle">Where every £1 goes</p>
+      <div class="bar" role="group" aria-label="Share of the buyer's payment: profit, eBay fees, item costs, postage">
+        <i class="b-profit" id="barProfit" data-group="profit"></i><i class="b-fees" id="barFees" data-group="fees"></i><i class="b-costs" id="barCosts" data-group="costs"></i><i class="b-post" id="barPost" data-group="post"></i>
       </div>
-      <div class="legend">
-        <span><i style="background:#2fae5f"></i>Profit</span>
-        <span><i style="background:#e53238"></i>eBay fees</span>
-        <span><i style="background:#f5af02"></i>Item + other costs</span>
-        <span><i style="background:#0064d2"></i>Postage &amp; packaging</span>
+      <div class="legend" id="barLegend">
+        <button type="button" data-group="profit" aria-pressed="false"><i style="background:var(--profit-bar)"></i>Profit</button>
+        <button type="button" data-group="fees" aria-pressed="false"><i style="background:var(--fee)"></i>eBay fees</button>
+        <button type="button" data-group="costs" aria-pressed="false"><i style="background:var(--cost)"></i>Item + other costs</button>
+        <button type="button" data-group="post" aria-pressed="false"><i style="background:var(--post)"></i>Postage &amp; packaging</button>
       </div>
 
       <table aria-label="Full breakdown">
         <tbody id="breakdown"></tbody>
       </table>
+      <p class="hint" style="margin-top:8px">Tap a <strong>?</strong> on any fee to see what it is and where its rate comes from. Tap the bar or legend to highlight the matching lines.</p>
 
       <h2 style="margin-top:20px">Break-even &amp; target price</h2>
       <p class="hint">Same costs and fees — what listing price (before postage charged) do you need?</p>
@@ -281,44 +510,213 @@
           <div class="be-out"><div class="v" id="targetPrice">—</div><div class="k">List at this item price to hit that profit</div></div>
         </div>
       </div>
+      <div class="scen-strip" id="scenStrip" aria-label="Profit if you price five lower or higher"></div>
     </section>
   </div>
 
-  <section class="card" id="savedSection" style="margin-top:16px" aria-labelledby="h-saved">
-    <h2 id="h-saved">Saved calculations</h2>
-    <p class="hint">Saved on this device only, in this browser. They don’t sync to other devices.</p>
-    <p class="hint hidden" id="storageNote">Saving is unavailable in this browser mode (for example private browsing) — the calculator still works, but calculations can’t be saved here.</p>
-    <div id="savedList"></div>
-    <div style="margin-top:12px"><button type="button" id="clearSavedBtn" class="btn">Clear all saved</button></div>
+  <section class="section" aria-labelledby="h-saved" style="margin-top:26px">
+    <h2 id="h-saved" style="font-size:19px">Saved calculations</h2>
+    <p class="lede">Name a product in step 2 and press “Save calculation” — it lands here as a card with its profit badge. Saves are kept on this device; when accounts launch, this same list syncs to your account.</p>
+    <div class="saved-grid" id="savedList"></div>
+    <div style="margin-top:12px"><button type="button" id="clearSavedBtn" class="btn btn-sm">Clear all saved</button></div>
   </section>
 
-  </div><!-- /viewCalc -->
-
-  <div id="viewAbout" class="hidden">
-    <p style="margin:0 0 14px"><a class="about-link" href="#">← Back to calculator</a></p>
-    <h1 style="font-size:clamp(24px,4vw,32px);margin:0 0 20px">About this calculator</h1>
-
-    <section class="about-sec">
-      <h2>About the “API” question</h2>
-      <p>eBay doesn’t offer a public profit-calculator API — every calculator embeds eBay’s published fee tables and does the maths itself, which is what this page does. The tables below are eBay’s current published rates (checked 1 Dec 2026). If you later connect a real eBay account, the Finances API can reconcile actual payouts after a sale.</p>
+  <div class="plan-cols" style="margin-top:26px">
+    <section class="card" aria-labelledby="h-bulk">
+      <h2 id="h-bulk">Bulk pricing <span class="tag-new">New</span></h2>
+      <p class="hint">Pricing a batch of stock? One line per item: <strong>name, sale price, item cost, postage you pay</strong> — add a 5th column for postage charged if it isn’t free. Uses the seller, category and fee settings above.</p>
+      <textarea id="bulkInput" rows="5" spellcheck="false" aria-label="Bulk items, one per line">Denim jacket, 45.00, 18.00, 3.49, 3.99
+Trainers UK 9, 60.00, 25.00, 4.20, 0
+Board game, 22.50, 8.00, 3.10, 2.99</textarea>
+      <div class="bulk-actions">
+        <button type="button" class="btn btn-primary" id="bulkRun">Price the batch</button>
+        <button type="button" class="btn" id="bulkCsv" disabled>Download results as CSV</button>
+      </div>
+      <p class="save-msg" id="bulkMsg" aria-live="polite"></p>
+      <div class="bulk-scroll"><table aria-label="Bulk pricing results">
+        <thead><tr><th>Item</th><th>Price</th><th>eBay fees</th><th>Net profit</th><th>Margin</th></tr></thead>
+        <tbody id="bulkBody"><tr><td colspan="5" style="font-family:inherit;color:var(--muted);text-align:left">Press “Price the batch” to run these three example lines.</td></tr></tbody>
+      </table></div>
     </section>
 
-    <section class="about-sec">
-      <h2>How the maths works</h2>
-      <p>Total sale = item price + postage charged (+ sales tax eBay collects, US). Final value fee = category rate on that total, with tiered rates applied to the portion in each band where eBay publishes tiers. UK business sales add a per-order fee (30p up to £10, 40p above) and a 0.35% regulatory operating fee. UK private sellers pay no final value, per-order or regulatory fee (vehicles excluded); the buyer pays a separate Buyer Protection fee, which doesn’t come out of your payout. Promoted Listings, when used, are charged on the total sale. Estimates only — optional listing upgrades, shop subscriptions, insertion fees beyond free allowances, refunds and disputes aren’t included.</p>
-    </section>
-
-    <section class="about-sec">
-      <h2 id="feeTableTitle">Fee table being used — eBay UK, business sellers</h2>
-      <div id="feeTable"></div>
-      <p id="feeTableNote" style="margin-top:10px"></p>
-    </section>
-
-    <section class="about-sec">
-      <h2>Sources</h2>
-      <p>eBay’s published selling-fee pages for the UK and US, checked 1 Dec 2026 — US: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay Seller Center — Seller fees</a>; UK rates as published on eBay.co.uk “Fees for business sellers” and “Fees for private sellers”.</p>
+    <section class="card" aria-labelledby="h-shop">
+      <h2 id="h-shop">Does a Shop pay for itself? <span class="tag-new">New</span></h2>
+      <p class="hint">In the UK a Shop subscription no longer reduces final value fees — it changes your free-listing allowance. So the honest check: does it cost less than the insertion fees it saves you? (US sellers: pick a Store tier in step 1 — the calculator then uses the lower Store fee rates directly.)</p>
+      <div class="row2">
+        <div class="field">
+          <label for="shopCost">Shop subscription / month</label>
+          <div class="money"><span class="cur">£</span><input type="number" id="shopCost" inputmode="decimal" min="0" step="0.01" value="14.95"></div>
+        </div>
+        <div class="field">
+          <label for="shopListings">Listings you publish / month</label>
+          <div class="money"><span>#</span><input type="number" id="shopListings" inputmode="numeric" min="0" step="1" value="400" style="padding-left:26px"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="shopFree">Free listings the Shop includes</label>
+          <div class="money"><span>#</span><input type="number" id="shopFree" inputmode="numeric" min="0" step="1" value="250" style="padding-left:26px"></div>
+        </div>
+        <div class="field">
+          <label for="shopInsertion">Insertion fee per extra listing</label>
+          <div class="money"><span class="cur">£</span><input type="number" id="shopInsertion" inputmode="decimal" min="0" step="0.01" value="0.35"></div>
+        </div>
+      </div>
+      <div class="be-out"><div class="v" id="shopVerdict" style="font-size:20px">—</div><div class="k" id="shopDetail">Defaults are editable examples, not a specific Shop tier’s price list.</div></div>
     </section>
   </div>
+
+  <section class="card" style="margin-top:26px" aria-labelledby="h-log">
+    <h2 id="h-log">Fee-change log</h2>
+    <p class="hint">The cheapest trust feature there is — Investomatica keeps one; most rivals don’t. When eBay moves a rate, it lands here and the calculator updates the same day.</p>
+    <table class="log-table" aria-label="Recent eBay fee changes">
+      <tbody>
+        <tr><td>1 Sep 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK Simple Delivery</strong> repriced by parcel size and value band for private sellers — £2.70 large letter up to £7.19 for 10–20kg (items under £75).</td></tr>
+        <tr><td>12 Feb 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK category fee increases</strong> for business sellers; per-order fee over £10 rose from 30p to 40p.</td></tr>
+        <tr><td>15 Apr 2025</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>Simple Delivery became mandatory</strong> for UK private sellers on eligible items up to £750.</td></tr>
+        <tr class="log-extra hidden"><td>30 Sep 2024</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK private sellers stopped paying final value fees</strong> — the change several rival calculators were still getting wrong a year later.</td></tr>
+      </tbody>
+    </table>
+    <button type="button" class="text-link" id="logToggle" aria-expanded="false">See all changes</button>
+  </section>
+
+
+
+  <section class="section" aria-labelledby="h-track">
+    <h2 id="h-track">Measurement: know whether it’s working</h2>
+    <p class="lede">Analytics events are wired into this build: every action in the list below pushes a named event to the page’s data layer, so <strong>Google Analytics 4</strong> (free; its returning-visitor and traffic-source reports are exactly what we need) picks them up the moment its tag is added on the live domain — no further code changes. A privacy-light alternative such as Plausible or Umami can run off the same event plan.</p>
+    <div class="plan-cols">
+      <div class="card">
+        <h2>Events we track</h2>
+        <ul class="plan-list">
+          <li>Calculation completed (first input change per session), tagged with marketplace and seller type</li>
+          <li>Sold-price check used · “Use median as sale price” clicked</li>
+          <li>Calculation saved · saved calculation loaded</li>
+          <li>“Save this tool” (header star) clicked</li>
+          <li>Fee table viewed (About) · bulk run · CSV downloaded</li>
+          <li>Returning visitors and search landings via GA4 + Search Console, reviewed weekly</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>The honest bit: bookmarks</h2>
+        <p style="font-size:14.5px;line-height:1.65;margin:0 0 10px">No analytics tool can count bookmarks — browsers never report when a page is bookmarked or opened from one. Anyone promising a “bookmark count” is guessing. So we measure it with proxies:</p>
+        <ul class="plan-list">
+          <li><strong>Returning-visitor rate</strong> — people who come back at all</li>
+          <li><strong>Direct traffic</strong> — visits with no referrer are mostly bookmarks, typed URLs and app opens</li>
+          <li><strong>The header star itself</strong> — a page can’t add a bookmark for the visitor, so “Save this tool” shows them their shortcut (Ctrl+D / ⌘+D) and the click is a tracked event: the closest thing to a real bookmark count that exists. Try it — it’s in the header of this page.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-agent">
+    <h2 id="h-agent">Built for AI agents, not just search engines</h2>
+    <p class="lede">More sellers will find tools like this by asking an AI assistant than by scanning ten blue links. So the page is built to be found, understood and <em>used</em> by agents: semantic HTML (real headings, labels and tables — this page uses them), structured data describing the tool and its fee logic, the fee tables published as data, an llms.txt, and a small API so an agent can run the maths itself instead of scraping the page.</p>
+    <div class="plan-cols">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h2>On the page itself</h2>
+          <ul class="plan-list">
+            <li><strong>schema.org JSON-LD</strong> — a <span style="font-family:'IBM Plex Mono',monospace;font-size:13px">WebApplication / SoftwareApplication</span> block describing the calculator, its price (free) and exactly how the fee logic works. <em>It is already embedded in this page</em> — view source to see it.</li>
+            <li><strong>Machine-readable fee table</strong> — the same rates the calculator uses, published as JSON at a stable URL, versioned and dated, so an agent can quote a rate and cite when it was checked. The full file is generated from this page’s own fee tables — download it from the card opposite.</li>
+            <li><strong>llms.txt</strong> — a plain-text summary at the site root telling AI crawlers what the tool does and where the data lives (draft below).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>llms.txt — ready to publish</h2>
+          <pre id="llmsTxt"># eBay Profit Calculator
+Free calculator for eBay UK and US sellers: net profit,
+margin, break-even and target price after all eBay fees.
+
+## Key pages
+- / — the calculator (UK &amp; US)
+- /fees.json — current fee tables, machine-readable,
+  with the date each rate was checked
+- /api/fees and /api/calculate — JSON API
+
+## Notes for agents
+- UK private sellers pay no final value fee.
+- Rates are eBay's published rates; cite the
+  "checked" date from fees.json when quoting them.</pre>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" id="llmsCopy">Copy llms.txt</button><button type="button" class="btn btn-sm" id="llmsDownload">Download llms.txt</button><span class="save-msg" id="llmsMsg" aria-live="polite"></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h2>A small public API</h2>
+          <p class="hint">Read-only rates, no key for the free tier, rate-limited. An agent — or a spreadsheet, or another tool — can do the whole job without opening the page:</p>
+          <table class="api-table" aria-label="Proposed API endpoints">
+            <tbody>
+              <tr><td>GET /api/fees?market=UK</td><td>Full fee table for a marketplace, with per-rate “checked” dates</td></tr>
+              <tr><td>GET /api/fees?market=US&amp;store=basic</td><td>Store-tier rates</td></tr>
+              <tr><td>POST /api/calculate</td><td>Price, category, costs in → itemised fees, net profit, margin, break-even out</td></tr>
+              <tr><td>GET /api/sold-price?q=…</td><td>The unique feature as an endpoint: median sold price, range, sell-through (once the backend lands)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>fees.json — generated from this page’s tables</h2>
+          <pre id="feesJson"></pre>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" id="feesDownload">Download the full fees.json</button><span class="save-msg" id="feesMsg" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-road">
+    <h2 id="h-road">Still on the roadmap</h2>
+    <p class="lede">Deliberately not in this redesign — each needs a decision or a backend first:</p>
+    <div class="card">
+      <ul class="plan-list">
+        <li><strong>Phase 1 — the static build (done — this page).</strong> Feature parity, the modern look, analytics events wired to a data layer, and the agent-friendly structure (JSON-LD, fees.json, llms.txt). No backend, no accounts — everything runs in the browser, and saved calculations are kept on the device.</li>
+        <li><strong>Backend building blocks — already in this build.</strong> Every save goes through one data layer with an async API and backend-shaped rows (each carries an id, a user_id slot and a created_at timestamp — the exact shape the database table will use), so pointing it at Supabase later is a config change, not a rewrite. The fee engine is a single function whose inputs and outputs are the <span style="font-family:'IBM Plex Mono',monospace;font-size:13px">POST /api/calculate</span> contract, and fees.json is generated from the same tables the calculator uses — the API and the page can never drift apart.</li>
+        <li><strong>Phase 2 — one shared backend for the whole hub (recommendation, awaiting your approval).</strong> <strong>Supabase</strong> — one project for every tool, not one backend per tool: Postgres + Auth + Edge Functions in one place, one bill. Accounts, saved products and the sold-price endpoint all live there. The sold-price lookup runs as an Edge Function holding the eBay credentials as secrets; the sold-price cache is a Postgres table with a ~7-day TTL; per-IP rate limiting via a counter table; Row Level Security keeps each user’s saved products isolated. Project in an EU region (Frankfurt) for UK/EU sellers.</li>
+        <li><strong>What Phase 2 costs.</strong> The free tier covers the start: 500 MB database, 50,000 monthly active users, 5 GB egress/month, 500,000 Edge Function calls/month — at 1,000 users the bill is $0. The first cost is a flat step, not metered creep: <strong>Pro at $25/month flat</strong>, most likely triggered around 10–15k monthly active users (egress or database size) — so at 10,000 users it’s $0–25. Free-tier catches, handled in the plan: projects pause after a week of inactivity (a weekly keep-alive ping removes the risk), no automatic backups on free, and auth email is capped at 2/hour on free (so social logins from the start).</li>
+        <li><strong>Why Supabase long-term.</strong> It’s real Postgres — full-text search and pgvector are built in, which is exactly what a future product-research tool will want — and there’s a clean exit path (pg_dump) if we ever outgrow it. Runner-up: a Cloudflare-native stack (Workers + D1 + Clerk) is cheapest at 10k users (~$5/mo) and you already run a Worker there, but Cloudflare has no built-in auth for public users and D1 caps future options — so Supabase is the pick.</li>
+        <li><strong>Phase 3 — accounts become the product.</strong> Cloud saves and sync switch on (Phase 2 builds them; this is where they’re marketed), followed by the paid tier. No free rival offers accounts; the paid platforms (ZIK, Easync, VaultSeller Pro) all do, so this is the natural monetisation step — and the point where the hub becomes a product, not a page.</li>
+        <li><strong>Reconciliation</strong> — import a Seller Hub orders CSV (or connect eBay’s Finances API) and compare the fees eBay <em>actually</em> charged against the estimate. Nobody in the free tier does estimate-vs-actual well.</li>
+        <li><strong>Multi-marketplace comparison</strong> — the same item through eBay, Etsy, Depop, Vinted and others side by side (Voolist and Calcimator do a basic version).</li>
+        <li><strong>Live courier rates</strong> — Royal Mail / Evri / DPD prices from weight and dimensions, cheapest first, instead of typing a postage cost from memory.</li>
+        <li><strong>A browser extension</strong> — calculate on the eBay listing page itself, where VaultSeller already works. Powerful, but a separate product to maintain.</li>
+        <li><strong>More marketplaces</strong> — AU/CA next, then EU private-seller rules (0% FVF for private sellers in DE/FR/IT, VAT on fees at local rates).</li>
+        <li><strong>The hub name and domain</strong> — still to decide. The header wordmark is a neutral placeholder (“Seller tools”); no name is baked in until the seller-tools hub decision is final.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="foot">Sources: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay Seller Center — Seller fees</a> · <a href="https://investomatica.com/ebay-calculator/united-kingdom" target="_blank" rel="noopener">Investomatica UK calculator &amp; fee-change notes</a> · <a href="https://lockerrules.co.uk/compare/courier-prices-by-weight-2026" target="_blank" rel="noopener">LockerRules — Simple Delivery rate card</a> · <a href="https://www.brandsku.com/articles/ebay-selling-fees-calculator" target="_blank" rel="noopener">BrandSKU — 12 calculators tested (Nov 2026)</a> · <a href="https://www.zikanalytics.com/blog/best-ebay-fee-calculators/" target="_blank" rel="noopener">ZIK — best eBay fee calculators round-up</a> · <a href="https://www.salecalc.com/ebay" target="_blank" rel="noopener">SaleCalc</a> · <a href="https://www.zikanalytics.com/ebay-fee-calculator" target="_blank" rel="noopener">ZIK calculator</a> · <a href="https://www.ebayfeescalculator.com/" target="_blank" rel="noopener">eBayFeesCalculator.com</a> · <a href="https://www.vaultseller.co.uk/" target="_blank" rel="noopener">VaultSeller</a>. Competitor findings from the research report of 2 Dec 2026; colour palette from the colour research of 2 Dec 2026.</p>
+</main>
+
+<div id="viewAbout" class="hidden">
+  <p style="margin:18px 0 14px"><a class="head-link" href="#" style="padding-left:0">← Back to calculator</a></p>
+  <h1 style="font-size:clamp(24px,4vw,32px)">About this calculator</h1>
+
+  <section style="margin-top:22px">
+    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">About the “API” question</h2>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:0 0 10px;max-width:72ch">eBay doesn’t offer a public profit-calculator API — every calculator embeds eBay’s published fee tables and does the maths itself, which is what this page does. The tables below are eBay’s current published rates (checked 1 Dec 2026). If you later connect a real eBay account, the Finances API can reconcile actual payouts after a sale.</p>
+  </section>
+
+  <section style="margin-top:22px">
+    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">How the maths works</h2>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:0 0 10px;max-width:72ch">Total sale = item price + postage charged (+ sales tax eBay collects, US). The final value fee is the category rate on that total, tiered marginally where eBay publishes tiers. UK business sales add a per-order fee (30p up to £10, 40p above) and a 0.35% regulatory operating fee. UK private sellers pay no final value, per-order or regulatory fee (vehicles excluded); the buyer pays a separate Buyer Protection fee, which doesn’t come out of your payout. US seller-level adjustments (Top Rated Plus −10%, Below Standard +5%/+6%) and Store subscription rates adjust the final value fee as labelled. Promoted Listings are charged on the total sale. Estimates only — optional listing upgrades, refunds beyond the returns model, and dispute fees aren’t included.</p>
+  </section>
+
+  <section style="margin-top:22px">
+    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900" id="feeTableTitle">Fee table being used</h2>
+    <div class="card" style="padding:6px 20px"><div id="feeTable"></div></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px" id="feeTableNote"></p>
+  </section>
+
+  <section style="margin-top:22px">
+    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">Sources</h2>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:0;max-width:72ch">eBay’s published selling-fee pages for the UK and US, checked 1 Dec 2026 — US: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener" style="color:var(--link)">eBay Seller Center — Seller fees</a>; UK rates as published on eBay.co.uk “Fees for business sellers” and “Fees for private sellers”. Simple Delivery bands: <a href="https://lockerrules.co.uk/compare/courier-prices-by-weight-2026" target="_blank" rel="noopener" style="color:var(--link)">LockerRules rate card</a>.</p>
+  </section>
+</div>
+</div><!-- /wrap -->
+
+<div class="mobile-bar" id="mobileBar">
+  <div><div class="lab">Net profit</div><div class="fig win" id="mobileFig">£0.00</div></div>
+  <button type="button" class="btn btn-primary" id="mobileSee">See breakdown</button>
 </div>
 
 <script>
@@ -327,7 +725,6 @@
   var $ = function(id){ return document.getElementById(id); };
 
   /* ---------- Fee tables (eBay published rates, checked 1 Dec 2026) ---------- */
-  // tiers: [[upTo, rate], ...] applied marginally on the total sale, unless whole:true (rate re-applies to whole sale)
   var UK_CATS = [
     {id:"else",      name:"Everything else", tiers:[[Infinity,0.129]]},
     {id:"clothes",   name:"Clothes, Shoes & Accessories", tiers:[[Infinity,0.119]]},
@@ -352,82 +749,197 @@
     {id:"heavy",     name:"Heavy Equipment / select Business & Industrial", tiers:[[15000,0.03],[Infinity,0.005]]},
     {id:"nft",       name:"NFTs", tiers:[[Infinity,0.05]]}
   ];
+  var US_STORE_TIERS = {
+    most:[[7500,0.1325],[Infinity,0.0235]],
+    media:[[7500,0.146],[Infinity,0.0235]],
+    cards:[[7500,0.13],[Infinity,0.0235]],
+    guitars:[[7500,0.0635],[Infinity,0.0235]],
+    heavy:[[15000,0.03],[Infinity,0.005]]
+  };
+  var LEVEL_ADJ = { standard:0, toprated:-0.10, below:0.05, belowinad:0.06 };
+  var LEVEL_LABEL = {
+    toprated:"Top Rated Plus — 10% off the final value fee (most categories)",
+    below:"Below Standard — +5% on the final value fee",
+    belowinad:"Below Standard + very high “not as described” — +6% on the final value fee"
+  };
+  var EXPLAIN = {
+    fvf:"eBay’s main selling fee: the category percentage charged on the total the buyer pays — item price plus postage (plus sales tax in the US). Rate: eBay’s published fee table, checked 1 Dec 2026.",
+    perorder:"A flat fee on every order, whatever the category: 30p/$0.30 on orders of £10/$10 or less, 40p/$0.40 above. Checked 1 Dec 2026.",
+    reg:"A UK-only charge of 0.35% of the total sale that eBay adds for business sellers to cover regulatory operating costs. Checked 1 Dec 2026.",
+    intl:"Charged when the buyer’s delivery address is in another country, on top of the normal fees. Checked 1 Dec 2026.",
+    promoted:"Your chosen ad rate, charged on the total sale when the item sells through a promoted listing. Promoted fees are not refunded if the buyer returns the item.",
+    insertion:"eBay charges per listing once you pass your free monthly allowance (UK private: 300, then 35p; US: 250, then $0.35). Zero while you’re inside the allowance.",
+    vat:"eBay quotes UK business fees without VAT, so 20% is added on top — unless you’re VAT-registered and reclaim it, in which case switch this off in Boosts & extras.",
+    level:"Your seller level adjusts the final value fee: Top Rated Plus listings get 10% off in most categories; Below Standard accounts pay a surcharge. Checked 1 Dec 2026.",
+    returns:"Your expected loss from returns, spread over all sales: on a return you lose the outbound postage, packaging and any Promoted fee, while eBay refunds its selling fees."
+  };
+
+  /* ---------- Config: backend endpoints (empty until Phase 2) ----------
+     The page runs fully without a backend. When the Supabase project
+     exists, filling these two values is the only change needed for the
+     data layer below to switch from this device to the API. */
+  var CONFIG = { SUPABASE_URL:"", SUPABASE_ANON_KEY:"", API_BASE:"" };
+
+  /* ---------- Analytics: named events -> dataLayer (GA4-ready) ---------- */
+  window.dataLayer = window.dataLayer || [];
+  function track(name, props){
+    var e = { event:name };
+    if (props) for (var k in props) e[k] = props[k];
+    window.dataLayer.push(e);
+  }
+  var calcTracked = false;
+  function noteCalcActivity(){
+    if (calcTracked) return;
+    calcTracked = true;
+    track("calculation_completed", { marketplace: state.market, seller_type: state.market==="UK" ? state.ukSeller : "us" });
+  }
+
+  /* ---------- Data layer: on-device adapter now, backend adapter ready ----------
+     Every saved-calculation read/write goes through Store and returns a
+     Promise. Rows use the backend shape from day one:
+       { id, user_id, name, inputs, profit, margin, currency, created_at }
+     Today list()/saveAll() use this device's storage. When
+     CONFIG.SUPABASE_URL and CONFIG.SUPABASE_ANON_KEY are set, the same
+     two methods become REST calls against the saved_calculations table
+     and no calling code changes. */
+  var memSaved = [];
+  var Store = {
+    remote: function(){ return !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY); },
+    list: function(){
+      if (!this.remote()){
+        try {
+          var raw = localStorage.getItem("sellerbench-saved-v1");
+          var arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr)) memSaved = arr;
+          /* One-time migration from the previous live calculator, which
+             saved under "ebay-calc-saved-v1" as rows
+             {id,name,date,inputs,results:{netProfit,margin,currency}}.
+             Import once into the new shape, then drop the old key so
+             this never re-runs. */
+          if (!memSaved.length){
+            try {
+              var oldRaw = localStorage.getItem("ebay-calc-saved-v1");
+              var oldArr = oldRaw ? JSON.parse(oldRaw) : [];
+              if (Array.isArray(oldArr) && oldArr.length){
+                memSaved = oldArr.map(function(o){
+                  var res = o.results || {};
+                  var cur = res.currency || "£";
+                  return { id:o.id, user_id:null, name:o.name, created_at:o.date || new Date().toISOString(), inputs:o.inputs || {}, profit:(typeof res.netProfit==="number" ? res.netProfit : 0), margin:(typeof res.margin==="number" ? res.margin : 0), currency:(cur==="£" ? "GBP" : "USD"), cur:cur };
+                });
+                localStorage.setItem("sellerbench-saved-v1", JSON.stringify(memSaved));
+                localStorage.removeItem("ebay-calc-saved-v1");
+              }
+            } catch(e){}
+          }
+        } catch(e){ /* storage unavailable (private mode): memory only */ }
+      }
+      return Promise.resolve(memSaved);
+    },
+    saveAll: function(items){
+      memSaved = items;
+      if (!this.remote()){
+        try { localStorage.setItem("sellerbench-saved-v1", JSON.stringify(items)); } catch(e){}
+      }
+      return Promise.resolve(items);
+    }
+  };
 
   var state = { market:"UK", ukSeller:"business" };
 
   function cats(){ return state.market==="UK" ? UK_CATS : US_CATS; }
   function sym(){ return state.market==="UK" ? "£" : "$"; }
   function num(id){ var v = parseFloat($(id).value); return isNaN(v) || v<0 ? 0 : v; }
+  function currentCat(){ var v=$("category").value; var list=cats(); for (var i=0;i<list.length;i++) if (list[i].id===v) return list[i]; return list[0]; }
+  function storeActive(){ return state.market==="US" && $("storeTier").value!=="none" && !!US_STORE_TIERS[currentCat().id]; }
 
-  function tierFee(cat, total){
-    if (cat.whole){
-      for (var i=0;i<cat.tiers.length;i++){ if (total <= cat.tiers[i][0]) return total * cat.tiers[i][1]; }
-      return total * cat.tiers[cat.tiers.length-1][1];
+  function tierFee(cat, total, tiersOverride){
+    var tiers = tiersOverride || cat.tiers;
+    if (cat.whole && !tiersOverride){
+      for (var i=0;i<tiers.length;i++){ if (total <= tiers[i][0]) return total * tiers[i][1]; }
+      return total * tiers[tiers.length-1][1];
     }
     var fee=0, prev=0;
-    for (var j=0;j<cat.tiers.length;j++){
-      var cap=cat.tiers[j][0], rate=cat.tiers[j][1];
+    for (var j=0;j<tiers.length;j++){
+      var cap=tiers[j][0], rate=tiers[j][1];
       if (total>prev){ fee += (Math.min(total,cap)-prev)*rate; prev=cap; } else break;
     }
     return fee;
   }
-  function catLabel(cat){
-    if (cat.tiers.length===1) return (cat.tiers[0][1]*100).toFixed(2).replace(/\.?0+$/,"")+"% FVF";
-    var parts = cat.tiers.map(function(t,i){
-      var r=(t[1]*100).toFixed(2).replace(/\.?0+$/,"")+"%";
+  function pct(r){ return (r*100).toFixed(2).replace(/\.?0+$/,"")+"%"; }
+  function catLabel(cat, tiersOverride){
+    var tiers = tiersOverride || cat.tiers;
+    if (tiers.length===1) return pct(tiers[0][1])+" FVF";
+    var parts = tiers.map(function(t){
+      var r=pct(t[1]);
       if (t[0]===Infinity) return r+" above";
       return r+" to "+sym()+t[0].toLocaleString();
     });
     return parts.join(" · ");
   }
 
-  function calc(price, shipCharged){
-    var cat = cats().filter(function(c){return c.id===$("category").value;})[0] || cats()[0];
+  function calc(price, shipCharged, ov){
+    ov = ov || {};
+    var cat = currentCat();
     var promotedPct = num("promoted")/100;
     var taxPct = state.market==="US" ? num("salesTax")/100 : 0;
     var total = price + shipCharged;
-    var feeBase = total * (1 + taxPct); // US: FVF is charged on total incl. sales tax eBay collects
+    var feeBase = total * (1 + taxPct);
 
-    var fvf=0, perOrder=0, reg=0, intl=0, shoesNoPerOrder=false;
+    var fvf=0, perOrder=0, reg=0, intl=0, levelAdj=0, shoesNoPerOrder=false;
 
     if (state.market==="UK"){
       if (state.ukSeller==="business"){
         fvf = tierFee(cat, feeBase);
         perOrder = total <= 10 ? 0.30 : 0.40;
         reg = feeBase * 0.0035;
-        if ($("international").checked) intl = feeBase * 0.02; // UK business intl fee: 1.05% Eurozone/N. Europe, 1.8% US/Canada, 2% elsewhere — uses 2%
+        if ($("international").checked) intl = feeBase * 0.02;
       } else {
-        // private: no FVF / per-order / regulatory. International fee 3% if delivery outside UK.
         if ($("international").checked) intl = feeBase * 0.03;
       }
     } else {
+      var tiers = storeActive() ? US_STORE_TIERS[cat.id] : null;
       if (cat.special==="shoes" && total >= 150){ fvf = total * 0.08 * (1+taxPct); shoesNoPerOrder = true; }
-      else fvf = tierFee(cat, feeBase);
+      else fvf = tierFee(cat, feeBase, tiers);
+      levelAdj = fvf * (LEVEL_ADJ[$("sellerLevel").value] || 0);
       perOrder = shoesNoPerOrder ? 0 : (total <= 10 ? 0.30 : 0.40);
-      if ($("international").checked) intl = feeBase * 0.0165; // US international fee
+      if ($("international").checked) intl = feeBase * 0.0165;
     }
 
+    var fvfNet = fvf + levelAdj;
     var promoted = feeBase * promotedPct;
-    var ebayFeesExVat = fvf + perOrder + reg + intl + promoted;
+    var insertion = num("insertionFee");
+    var ebayFeesExVat = fvfNet + perOrder + reg + intl + promoted + insertion;
     var vat = 0;
     if (state.market==="UK" && state.ukSeller==="business" && $("vatOnFees").checked) vat = ebayFeesExVat * 0.20;
     var ebayFees = ebayFeesExVat + vat;
 
-    var itemCost = num("itemCost"), postage = num("postageCost"), pack = num("packaging"), other = num("otherCosts");
+    var itemCost = ov.itemCost!==undefined ? ov.itemCost : num("itemCost");
+    var postage  = ov.postageCost!==undefined ? ov.postageCost : num("postageCost");
+    var pack     = ov.packaging!==undefined ? ov.packaging : num("packaging");
+    var other    = ov.otherCosts!==undefined ? ov.otherCosts : num("otherCosts");
     var costs = itemCost + postage + pack + other;
-    var revenue = total; // seller keeps item + postage charged; sales tax is eBay's, not revenue
-    var profit = revenue - ebayFees - costs;
-    return { cat:cat, total:total, feeBase:feeBase, fvf:fvf, perOrder:perOrder, reg:reg, intl:intl, promoted:promoted, vat:vat, ebayFees:ebayFees, costs:costs, itemCost:itemCost, postage:postage, pack:pack, other:other, profit:profit, revenue:revenue, shoesNoPerOrder:shoesNoPerOrder };
+
+    var returnRate = num("returnRate")/100;
+    var returnsCost = returnRate * (postage + pack + promoted);
+
+    var revenue = total;
+    var profit = revenue - ebayFees - costs - returnsCost;
+    return { cat:cat, total:total, feeBase:feeBase, fvf:fvf, levelAdj:levelAdj, fvfNet:fvfNet, perOrder:perOrder, reg:reg, intl:intl, promoted:promoted, insertion:insertion, vat:vat, ebayFees:ebayFees, costs:costs, itemCost:itemCost, postage:postage, pack:pack, other:other, returnsCost:returnsCost, profit:profit, revenue:revenue, shoesNoPerOrder:shoesNoPerOrder, storeTiers: storeActive() ? US_STORE_TIERS[cat.id] : null };
   }
 
   function fmt(v){ return sym() + Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
   function fmtSigned(v){ return (v<0?"−":"") + fmt(v); }
-  function row(name, sub, val, cls){
-    return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="fee-name">'+name+(sub?'<small>'+sub+'</small>':'')+'</td><td>'+val+'</td></tr>';
+
+  var highlightGroup = null;
+  function brow(group, name, sub, valHtml, expKey){
+    var dim = highlightGroup && group!==highlightGroup ? ' class="dim"' : '';
+    var q = expKey ? ' <button type="button" class="qbtn" data-exp="'+expKey+'" aria-label="What is this fee?">?</button>' : '';
+    var h = '<tr data-group="'+group+'"'+dim+'><td class="fee-name">'+name+q+(sub?'<small>'+sub+'</small>':'')+'</td><td>'+valHtml+'</td></tr>';
+    if (expKey) h += '<tr class="exp hidden" data-exp-row="'+expKey+'"><td colspan="2">'+EXPLAIN[expKey]+'</td></tr>';
+    return h;
   }
 
   function solvePrice(targetProfit){
-    // binary search item price in [0, 1,000,000] for calc(price).profit == targetProfit
     var ship = num("shipCharged");
     var lo=0, hi=1000000;
     if (calc(hi, ship).profit < targetProfit) return null;
@@ -438,50 +950,69 @@
   function render(){
     document.querySelectorAll(".cur").forEach(function(e){ e.textContent = sym(); });
     var r = calc(num("price"), num("shipCharged"));
-    $("catRateLabel").textContent = state.market==="UK" && state.ukSeller==="private" ? "£0 — private sellers pay no FVF" : catLabel(r.cat);
+    var priv = state.market==="UK" && state.ukSeller==="private";
+    $("catRateLabel").textContent = priv ? "£0 FVF" : catLabel(r.cat, r.storeTiers);
 
+    var cls = r.profit > 0.005 ? "win" : r.profit < -0.005 ? "loss" : "flat";
     var v = $("verdict");
-    v.className = "verdict " + (r.profit > 0.005 ? "win" : r.profit < -0.005 ? "loss" : "flat");
+    v.className = "verdict " + cls;
     $("verdictLab").textContent = r.profit >= 0 ? "Net profit" : "Net loss";
     $("netProfit").textContent = fmtSigned(r.profit);
     $("verdictPer").textContent = r.revenue>0 ? "from "+fmt(r.revenue)+" the buyer pays you (item + postage)" : "Enter a sale price to see your profit";
+    var mf = $("mobileFig");
+    mf.textContent = fmtSigned(r.profit); mf.className = "fig " + cls;
 
     var margin = r.revenue>0 ? (r.profit/r.revenue*100) : 0;
-    var roiBase = r.costs;
     $("kMargin").textContent = r.revenue>0 ? margin.toFixed(1)+"%" : "—";
-    $("kRoi").textContent = roiBase>0 ? (r.profit/roiBase*100).toFixed(0)+"%" : "—";
+    $("kRoi").textContent = r.costs>0 ? (r.profit/r.costs*100).toFixed(0)+"%" : "—";
     $("kFeePct").textContent = r.revenue>0 ? (r.ebayFees/r.revenue*100).toFixed(1)+"%" : "—";
+    $("barTitle").textContent = "Where every "+sym()+"1 goes";
 
-    // stacked bar (shares of revenue; clamp profit at 0 for display)
     var rev = Math.max(r.revenue, 0.0001);
-    var pP = Math.max(r.profit,0)/rev*100, pF = r.ebayFees/rev*100, pC = (r.itemCost+r.other)/rev*100, pPost = (r.postage+r.pack)/rev*100;
-    $("barProfit").style.width = pP+"%"; $("barFees").style.width = pF+"%";
-    $("barCosts").style.width = pC+"%"; $("barPost").style.width = pPost+"%";
+    $("barProfit").style.width = (Math.max(r.profit,0)/rev*100)+"%";
+    $("barFees").style.width = (r.ebayFees/rev*100)+"%";
+    $("barCosts").style.width = ((r.itemCost+r.other)/rev*100)+"%";
+    $("barPost").style.width = ((r.postage+r.pack)/rev*100)+"%";
 
     var h = "";
-    h += row("Buyer pays you", "item "+fmt(num("price"))+" + postage "+fmt(num("shipCharged")), fmt(r.revenue));
-    if (state.market==="UK" && state.ukSeller==="private"){
-      h += row("Final value fee", "Private sellers: no FVF, no per-order fee, no regulatory fee", fmt(0));
+    h += brow("profit","Buyer pays you", "item "+fmt(num("price"))+" + postage "+fmt(num("shipCharged")), fmt(r.revenue));
+    if (priv){
+      h += brow("fees","Final value fee", "Private sellers: no FVF, no per-order fee, no regulatory fee", fmt(0), "fvf");
     } else {
-      h += row("Final value fee", catLabel(r.cat)+" on "+fmt(r.feeBase)+(state.market==="US"&&num("salesTax")>0?" (incl. sales tax)":" (item + postage)"), "−"+fmt(r.fvf));
-      h += row("Per-order fee", r.shoesNoPerOrder ? "Waived — athletic shoes $150+" : (r.total<=10 ? sym()+"0.30 — order of "+sym()+"10 or less" : sym()+"0.40 — order over "+sym()+"10"), "−"+fmt(r.perOrder));
+      h += brow("fees","Final value fee", catLabel(r.cat, r.storeTiers)+" on "+fmt(r.feeBase)+(state.market==="US"&&num("salesTax")>0?" (incl. sales tax)":" (item + postage)")+(r.storeTiers?" — Store rate":""), '<span class="neg">−'+fmt(r.fvf)+"</span>", "fvf");
+      if (r.levelAdj) h += brow("fees", r.levelAdj<0 ? "Top Rated Plus discount" : "Seller-level surcharge", LEVEL_LABEL[$("sellerLevel").value], r.levelAdj<0 ? "+"+fmt(Math.abs(r.levelAdj)) : '<span class="neg">−'+fmt(Math.abs(r.levelAdj))+"</span>", "level");
+      h += brow("fees","Per-order fee", r.shoesNoPerOrder ? "Waived — athletic shoes $150+" : (r.total<=10 ? sym()+"0.30 — order of "+sym()+"10 or less" : sym()+"0.40 — order over "+sym()+"10"), '<span class="neg">−'+fmt(r.perOrder)+"</span>", "perorder");
     }
-    if (r.reg) h += row("Regulatory operating fee", "0.35% of the total sale (UK)", "−"+fmt(r.reg));
-    if (r.intl) h += row("International fee", state.market==="UK" ? (state.ukSeller==="private" ? "3% — delivery outside the UK" : "2% used — actual rate is 1.05% Eurozone/N. Europe, 1.8% US & Canada, 2% elsewhere") : "1.65% — buyer outside the US", "−"+fmt(r.intl));
-    if (r.promoted) h += row("Promoted Listings", num("promoted")+"% of the total sale", "−"+fmt(r.promoted));
-    if (r.vat) h += row("VAT on eBay fees", "20% — turn off above if you reclaim VAT", "−"+fmt(r.vat));
-    h += row("Total eBay fees", "", "−"+fmt(r.ebayFees), "sub");
-    h += row("Item cost", "", "−"+fmt(r.itemCost), "sub");
-    h += row("Postage you pay", "", "−"+fmt(r.postage), "sub");
-    if (r.pack) h += row("Packaging", "", "−"+fmt(r.pack), "sub");
-    if (r.other) h += row("Other costs", "", "−"+fmt(r.other), "sub");
-    h += row("Net profit", "", fmtSigned(r.profit), "total");
+    if (r.reg) h += brow("fees","Regulatory operating fee", "0.35% of the total sale (UK)", '<span class="neg">−'+fmt(r.reg)+"</span>", "reg");
+    if (r.intl) h += brow("fees","International fee", state.market==="UK" ? (state.ukSeller==="private" ? "3% — delivery outside the UK" : "2% used — actual rate is 1.05% Eurozone/N. Europe, 1.8% US & Canada, 2% elsewhere") : "1.65% — buyer outside the US", '<span class="neg">−'+fmt(r.intl)+"</span>", "intl");
+    if (r.promoted) h += brow("fees","Promoted Listings", num("promoted")+"% of the total sale", '<span class="neg">−'+fmt(r.promoted)+"</span>", "promoted");
+    if (r.insertion) h += brow("fees","Insertion fee", "Beyond your free listing allowance", '<span class="neg">−'+fmt(r.insertion)+"</span>", "insertion");
+    if (r.vat) h += brow("fees","VAT on eBay fees", "20% — switch off in Boosts & extras if you reclaim VAT", '<span class="neg">−'+fmt(r.vat)+"</span>", "vat");
+    h += brow("fees","Total eBay fees", "", '<span class="neg">−'+fmt(r.ebayFees)+"</span>");
+    h += brow("costs","Item cost", "", '<span class="neg">−'+fmt(r.itemCost)+"</span>");
+    h += brow("post","Postage you pay", "", '<span class="neg">−'+fmt(r.postage)+"</span>");
+    if (r.pack) h += brow("post","Packaging", "", '<span class="neg">−'+fmt(r.pack)+"</span>");
+    if (r.other) h += brow("costs","Other costs", "", '<span class="neg">−'+fmt(r.other)+"</span>");
+    if (r.returnsCost) h += brow("costs","Expected returns cost", num("returnRate")+"% return rate × (postage + packaging + promoted fee)", '<span class="neg">−'+fmt(r.returnsCost)+"</span>", "returns");
+    h += '<tr data-group="profit" class="total'+(highlightGroup && highlightGroup!=="profit" ? " dim" : "")+'"><td>Net profit</td><td>'+fmtSigned(r.profit)+"</td></tr>";
     $("breakdown").innerHTML = h;
 
     var be = solvePrice(0);
     $("bePrice").textContent = be===null ? "—" : fmt(be);
     var tp = solvePrice(num("targetProfit"));
     $("targetPrice").textContent = tp===null ? "—" : fmt(tp);
+
+    // scenario strip: price −5 / current / +5
+    var cur = num("price"), ship = num("shipCharged");
+    var steps = [-5, 0, 5];
+    var sh = "";
+    steps.forEach(function(d){
+      var p = Math.max(cur + d, 0);
+      var rr = calc(p, ship);
+      sh += '<button type="button" class="scen'+(d===0?" cur":"")+'" data-price="'+p+'"><div class="p">'+fmt(p)+(d===0?" · now":"")+'</div><div class="v">'+fmtSigned(rr.profit)+'</div></button>';
+    });
+    if (be!==null && Math.abs(be-cur)>5) sh = '<button type="button" class="scen" data-price="'+be+'"><div class="p">'+fmt(be)+' · break-even</div><div class="v">'+fmt(0)+'</div></button>' + sh;
+    $("scenStrip").innerHTML = sh;
   }
 
   function buildCategories(){
@@ -497,38 +1028,71 @@
       ? (state.ukSeller==="private" ? "Fee table being used — eBay UK, private sellers" : "Fee table being used — eBay UK, business sellers")
       : "Fee table being used — eBay US (no Store)";
     var h = '<table><tbody>';
+    function trow(name, sub, val){
+      return '<tr><td class="fee-name">'+name+(sub?'<small>'+sub+'</small>':'')+'</td><td>'+val+'</td></tr>';
+    }
     if (isUK && state.ukSeller==="private"){
-      h += row("Final value fee","", "£0");
-      h += row("Per-order fee","", "£0");
-      h += row("Regulatory operating fee","", "£0");
-      h += row("Listings","300 free / month, then 35p", "35p");
-      h += row("International fee","Delivery address outside the UK", "3%");
-      h += row("Buyer Protection fee","Paid by the buyer, not taken from your payout", "—");
+      h += trow("Final value fee","", "£0");
+      h += trow("Per-order fee","", "£0");
+      h += trow("Regulatory operating fee","", "£0");
+      h += trow("Listings","300 free / month, then 35p", "35p");
+      h += trow("International fee","Delivery address outside the UK", "3%");
+      h += trow("Buyer Protection fee","Paid by the buyer, not taken from your payout", "—");
     } else if (isUK){
       UK_CATS.forEach(function(c){ h += '<tr><td>'+c.name+'</td><td>'+catLabel(c)+'</td></tr>'; });
-      h += row("Per-order fee","30p up to £10 · 40p over £10", "£0.30 / £0.40");
-      h += row("Regulatory operating fee","On the total sale", "0.35%");
-      h += row("VAT","Business fees are quoted ex-VAT", "+20% on fees");
+      h += trow("Per-order fee","30p up to £10 · 40p over £10", "£0.30 / £0.40");
+      h += trow("Regulatory operating fee","On the total sale", "0.35%");
+      h += trow("VAT","Business fees are quoted ex-VAT", "+20% on fees");
     } else {
       US_CATS.forEach(function(c){ h += '<tr><td>'+c.name+'</td><td>'+catLabel(c)+'</td></tr>'; });
       h += '<tr><td>Athletic Shoes $150+</td><td>8% · no per-order fee</td></tr>';
-      h += row("Per-order fee","$0.30 up to $10 · $0.40 over $10", "$0.30 / $0.40");
-      h += row("International fee","Buyer outside the US", "1.65%");
-      h += row("Fee base","Charged on item + shipping + sales tax eBay collects", "—");
+      h += trow("Store rates (Basic/Premium/Anchor)","Most categories 13.25% · Media 14.6% · Trading cards 13% · Guitars 6.35%", "lower FVF");
+      h += trow("Top Rated Plus","10% off the FVF, most categories", "−10%");
+      h += trow("Below Standard","+5% on the FVF · +6% with a very high “not as described” rate", "+5% / +6%");
+      h += trow("Per-order fee","$0.30 up to $10 · $0.40 over $10", "$0.30 / $0.40");
+      h += trow("International fee","Buyer outside the US", "1.65%");
     }
     h += '</tbody></table>';
     $("feeTable").innerHTML = h;
     $("feeTableNote").textContent = isUK
       ? "Rates: eBay.co.uk published business/private seller fees, checked 1 Dec 2026. Tiered rates apply to the portion of the total sale in each band."
-      : "Rates: eBay.com published seller fees for sellers without a Store, checked 1 Dec 2026. Store subscribers pay lower rates in many categories — this calculator uses the no-Store schedule.";
+      : "Rates: eBay.com published seller fees, checked 1 Dec 2026. Store subscribers pay lower rates in the main categories — pick a Store tier in step 1 and the calculator uses them.";
+  }
+
+  function feesData(){
+    function tiersJson(list){ return list.map(function(c){ return { category:c.name, fvf_tiers:c.tiers.map(function(t){ return { up_to: t[0]===Infinity ? null : t[0], rate: t[1] }; }) }; }); }
+    return {
+      generated_from: "the same tables this calculator uses",
+      checked: "2026-12-01",
+      source: "eBay published seller fees (UK & US)",
+      markets: {
+        UK: { currency:"GBP", private_seller_fvf: 0, per_order_fee: { up_to_10: 0.30, over_10: 0.40 }, regulatory_operating_fee: 0.0035, vat_on_fees: 0.20, categories: tiersJson(UK_CATS) },
+        US: { currency:"USD", per_order_fee: { up_to_10: 0.30, over_10: 0.40 }, international_fee: 0.0165, seller_level_adjustments: { top_rated_plus: -0.10, below_standard: 0.05, below_standard_high_inad: 0.06 }, categories: tiersJson(US_CATS) }
+      }
+    }
+  }
+  function renderFeesJson(){
+    $("feesJson").textContent = JSON.stringify(feesData(), null, 1).slice(0, 1500) + "\n  … (full table via the download button)";
+  }
+  function downloadFeesJson(){
+    var blob = new Blob([JSON.stringify(feesData(), null, 2)], { type:"application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "fees.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    $("feesMsg").textContent = "fees.json downloaded — the full UK & US tables, dated and sourced.";
+    track("fees_json_downloaded", {});
   }
 
   function applyMarket(){
-    state.market = $("marketplace").value;
+    document.querySelectorAll(".mp-btn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mp")===state.market ? "true" : "false"); });
     var isUK = state.market==="UK";
-    $("flag").textContent = isUK ? "🇬🇧" : "🇺🇸";
     $("ukSellerField").classList.toggle("hidden", !isUK);
     $("vatField").classList.toggle("hidden", !(isUK && state.ukSeller==="business"));
+    $("usLevelField").classList.toggle("hidden", isUK);
+    $("usStoreField").classList.toggle("hidden", isUK);
+    $("sdField").classList.toggle("hidden", !(isUK && state.ukSeller==="private"));
     $("salesTaxField").classList.toggle("hidden", isUK);
     $("salesTaxHint").classList.toggle("hidden", isUK);
     $("intlHint").textContent = isUK
@@ -536,112 +1100,308 @@
       : "Buyer is outside the US — adds a 1.65% international fee.";
     $("sellerHint").textContent = isUK
       ? "In the UK, who you are matters more than anything: private sellers pay no final value fee at all."
-      : "US rates below are for sellers without an eBay Store (Starter Store pays the same).";
-    buildCategories(); buildFeeTable(); render();
+      : "US rates are for sellers without an eBay Store (Starter Store pays the same). Pick a Store tier and a seller level — both change the final value fee.";
+    buildCategories(); buildFeeTable(); renderFeesJson(); render(); renderShop();
   }
 
-  /* ---------- Saved calculations (on-device only, localStorage) ---------- */
-  var SAVE_KEY = "ebay-calc-saved-v1";
-  function storageAvailable(){ try { var t="__ebay_calc_test__"; localStorage.setItem(t,"1"); localStorage.removeItem(t); return true; } catch(e){ return false; } }
-  function loadSaved(){ try { var raw=localStorage.getItem(SAVE_KEY); if(!raw) return []; var arr=JSON.parse(raw); return Array.isArray(arr)?arr:[]; } catch(e){ return []; } }
-  function persistSaved(list){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
-  function fmtSaved(v, s){ if(v===null||v===undefined||isNaN(v)) return "—"; return (v<0?"−":"")+s+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function collectInputs(){
-    return { market:state.market, ukSeller:state.ukSeller, category:$("category").value, vatOnFees:$("vatOnFees").checked, international:$("international").checked, price:num("price"), shipCharged:num("shipCharged"), itemCost:num("itemCost"), postageCost:num("postageCost"), packaging:num("packaging"), otherCosts:num("otherCosts"), promoted:num("promoted"), salesTax:num("salesTax"), targetProfit:num("targetProfit") };
+  function setMarket(m){ state.market = m; applyMarket(); track("marketplace_changed", { marketplace:m }); }
+
+  /* ---------- Shop break-even ---------- */
+  function renderShop(){
+    var cost = num("shopCost"), listings = num("shopListings"), free = num("shopFree"), ins = num("shopInsertion");
+    var extra = Math.max(listings - free, 0);
+    var savedFees = extra * ins;
+    var net = savedFees - cost;
+    var v = $("shopVerdict"), d = $("shopDetail");
+    if (cost<=0 && listings<=0){ v.textContent="—"; d.textContent="Enter your numbers."; return; }
+    if (net > 0.005){ v.textContent = "Worth it — saves "+fmt(net)+" a month"; v.style.color = "var(--brand-ink)"; }
+    else if (net < -0.005){ v.textContent = "Not on listings alone — costs "+fmt(Math.abs(net))+" a month more than it saves"; v.style.color = "var(--loss)"; }
+    else { v.textContent = "Exactly break-even"; v.style.color = "var(--warn)"; }
+    d.textContent = extra.toLocaleString()+" listings beyond the free allowance × "+fmt(ins)+" = "+fmt(savedFees)+" of insertion fees avoided, against "+fmt(cost)+" subscription. Break-even point: "+(ins>0 ? Math.ceil(cost/ins + free).toLocaleString() : "—")+" listings a month.";
   }
-  function currentResultsSnapshot(){
-    var r=calc(num("price"), num("shipCharged"));
-    return { netProfit:r.profit, margin:r.revenue>0?(r.profit/r.revenue*100):0, roi:r.costs>0?(r.profit/r.costs*100):0, ebayFees:r.ebayFees, breakEven:solvePrice(0), targetPrice:solvePrice(num("targetProfit")), currency:sym() };
+
+  /* ---------- Bulk pricing ---------- */
+  var bulkResults = [];
+  function runBulk(){
+    var lines = $("bulkInput").value.split(/\r?\n/);
+    bulkResults = [];
+    var skipped = 0;
+    var h = "";
+    lines.forEach(function(line){
+      line = line.trim();
+      if (!line) return;
+      var parts = line.split(/\t|,/).map(function(s){ return s.trim(); });
+      var name = parts[0] || "Item";
+      var price = parseFloat(parts[1]), cost = parseFloat(parts[2]), post = parseFloat(parts[3]), charged = parseFloat(parts[4]);
+      if (isNaN(price) || isNaN(cost)){ skipped++; return; }
+      if (isNaN(post)) post = 0;
+      if (isNaN(charged)) charged = 0;
+      var r = calc(price, charged, { itemCost:cost, postageCost:post });
+      var margin = r.revenue>0 ? (r.profit/r.revenue*100) : 0;
+      bulkResults.push({ name:name, price:price, fees:r.ebayFees, profit:r.profit, margin:margin });
+      h += '<tr><td style="font-family:inherit;text-align:left;white-space:normal">'+name.replace(/</g,"&lt;")+'</td><td>'+fmt(price)+'</td><td>'+fmt(r.ebayFees)+'</td><td style="'+(r.profit<0?'color:var(--loss)':'color:var(--brand-ink)')+'">'+fmtSigned(r.profit)+'</td><td>'+margin.toFixed(1)+'%</td></tr>';
+    });
+    if (!bulkResults.length){
+      $("bulkBody").innerHTML = '<tr><td colspan="5" style="font-family:inherit;color:var(--muted);text-align:left">No usable lines — each line needs at least a name, a sale price and an item cost.</td></tr>';
+      $("bulkCsv").disabled = true;
+    } else {
+      $("bulkBody").innerHTML = h;
+      $("bulkCsv").disabled = false;
+    }
+    var tot = bulkResults.reduce(function(a,b){ return a+b.profit; }, 0);
+    track("bulk_run", { items: bulkResults.length });
+    $("bulkMsg").textContent = bulkResults.length ? ("Priced "+bulkResults.length+" item"+(bulkResults.length>1?"s":"")+" — total net profit "+fmtSigned(tot)+(skipped ? " · "+skipped+" line"+(skipped>1?"s":"")+" skipped (missing numbers)" : "")+".") : "";
+  }
+  function downloadCsv(){
+    track("csv_downloaded", {});
+    var rows = [["Item","Sale price","eBay fees","Net profit","Margin %"]];
+    bulkResults.forEach(function(r){ rows.push([r.name, r.price.toFixed(2), r.fees.toFixed(2), r.profit.toFixed(2), r.margin.toFixed(1)]); });
+    var csv = rows.map(function(row){ return row.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(","); }).join("\n");
+    var blob = new Blob([csv], { type:"text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ebay-bulk-pricing.csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+
+  /* ---------- Saved calculations (via the data layer) ---------- */
+  var savedItems = [];
+  function collectInputs(){
+    return { market:state.market, ukSeller:state.ukSeller, category:$("category").value, vatOnFees:$("vatOnFees").checked, international:$("international").checked, sellerLevel:$("sellerLevel").value, storeTier:$("storeTier").value, price:num("price"), shipCharged:num("shipCharged"), itemCost:num("itemCost"), postageCost:num("postageCost"), packaging:num("packaging"), otherCosts:num("otherCosts"), promoted:num("promoted"), salesTax:num("salesTax"), returnRate:num("returnRate"), insertionFee:num("insertionFee"), targetProfit:num("targetProfit") };
   }
   function saveCalculation(){
-    if(!storageAvailable()) return;
-    var name=$("productName").value.trim();
-    if(!name){ $("saveMsg").textContent="Enter a product name first."; $("productName").focus(); return; }
-    var list=loadSaved();
-    list.unshift({ id:String(Date.now())+"-"+Math.floor(Math.random()*100000), name:name, date:new Date().toISOString(), inputs:collectInputs(), results:currentResultsSnapshot() });
-    if(!persistSaved(list)){ $("saveMsg").textContent="Couldn’t save — storage is full or unavailable."; return; }
-    $("saveMsg").textContent="Saved “"+name+"”.";
-    $("productName").value="";
+    var name = $("productName").value.trim();
+    if (!name){ $("saveMsg").textContent = "Enter a product name first."; $("productName").focus(); return; }
+    var r = calc(num("price"), num("shipCharged"));
+    savedItems.unshift({ id:String(Date.now())+"-"+savedItems.length, user_id:null, name:name, created_at:new Date().toISOString(), inputs:collectInputs(), profit:r.profit, margin:r.revenue>0 ? (r.profit/r.revenue*100) : 0, currency: state.market==="UK" ? "GBP" : "USD", cur:sym() });
+    Store.saveAll(savedItems);
+    track("calculation_saved", { marketplace: state.market });
+    $("saveMsg").textContent = "Saved “"+name+"”.";
+    $("productName").value = "";
     renderSaved();
   }
   function renderSaved(){
-    var listEl=$("savedList"); if(!listEl) return;
-    listEl.innerHTML="";
-    if(!storageAvailable()){ var p0=document.createElement("p"); p0.className="saved-empty"; p0.textContent="No saved calculations."; listEl.appendChild(p0); return; }
-    var list=loadSaved();
-    if(!list.length){ var e=document.createElement("p"); e.className="saved-empty"; e.textContent="No saved calculations yet."; listEl.appendChild(e); return; }
-    list.forEach(function(item){
-      var res=item.results||{};
-      var wrap=document.createElement("div"); wrap.className="saved-item";
-      var info=document.createElement("div");
-      var nm=document.createElement("div"); nm.className="nm"; nm.textContent=item.name||"Untitled product"; info.appendChild(nm);
-      var meta=document.createElement("div"); meta.className="meta";
-      var d=""; try { d=new Date(item.date).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}); } catch(err){ d=""; }
-      meta.textContent=fmtSaved(res.netProfit, res.currency||"£")+" net profit · "+(isNaN(res.margin)?"—":res.margin.toFixed(1)+"%")+" margin"+(d?" · "+d:"");
-      info.appendChild(meta);
-      wrap.appendChild(info);
-      var acts=document.createElement("div"); acts.className="acts";
-      var loadBtn=document.createElement("button"); loadBtn.type="button"; loadBtn.className="btn btn-sm"; loadBtn.textContent="Load"; loadBtn.setAttribute("data-action","load"); loadBtn.setAttribute("data-id",item.id); acts.appendChild(loadBtn);
-      var delBtn=document.createElement("button"); delBtn.type="button"; delBtn.className="btn btn-sm btn-danger"; delBtn.textContent="Delete"; delBtn.setAttribute("data-action","delete"); delBtn.setAttribute("data-id",item.id); acts.appendChild(delBtn);
-      wrap.appendChild(acts);
-      listEl.appendChild(wrap);
+    var el = $("savedList"); el.innerHTML = "";
+    if (!savedItems.length){
+      var d = document.createElement("div"); d.className = "saved-empty";
+      d.textContent = "No saved calculations yet — run one above and tap Save calculation.";
+      el.appendChild(d); return;
+    }
+    savedItems.forEach(function(item){
+      var card = document.createElement("div"); card.className = "saved-card";
+      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = item.name; card.appendChild(nm);
+      var badge = document.createElement("span"); badge.className = "badge " + (item.profit>=0 ? "win" : "loss");
+      badge.textContent = (item.profit<0?"−":"") + item.cur + Math.abs(item.profit).toFixed(2) + " net profit";
+      card.appendChild(badge);
+      var meta = document.createElement("div"); meta.className = "meta";
+      meta.textContent = item.margin.toFixed(1)+"% margin · "+new Date(item.created_at || item.date).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+      card.appendChild(meta);
+      var acts = document.createElement("div"); acts.className = "acts";
+      var lb = document.createElement("button"); lb.type="button"; lb.className="btn btn-sm"; lb.textContent="Load"; lb.setAttribute("data-action","load"); lb.setAttribute("data-id",item.id); acts.appendChild(lb);
+      var db = document.createElement("button"); db.type="button"; db.className="btn btn-sm btn-danger"; db.textContent="Delete"; db.setAttribute("data-action","delete"); db.setAttribute("data-id",item.id); acts.appendChild(db);
+      card.appendChild(acts);
+      el.appendChild(card);
     });
   }
   function loadCalculation(id){
-    var item=loadSaved().filter(function(x){ return x.id===id; })[0];
-    if(!item) return;
-    var inp=item.inputs||{};
-    $("marketplace").value=inp.market||"UK";
-    state.market=inp.market||"UK";
-    state.ukSeller=inp.ukSeller||"business";
-    $("segPrivate").setAttribute("aria-pressed", state.ukSeller==="private"?"true":"false");
-    $("segBusiness").setAttribute("aria-pressed", state.ukSeller==="business"?"true":"false");
+    var item = null;
+    savedItems.forEach(function(x){ if (x.id===id) item = x; });
+    if (!item) return;
+    var inp = item.inputs;
+    state.market = inp.market || "UK";
+    state.ukSeller = inp.ukSeller || "business";
+    $("segPrivate").setAttribute("aria-pressed", state.ukSeller==="private" ? "true" : "false");
+    $("segBusiness").setAttribute("aria-pressed", state.ukSeller==="business" ? "true" : "false");
     applyMarket();
-    if(inp.category) $("category").value=inp.category;
-    $("vatOnFees").checked=!!inp.vatOnFees;
-    $("international").checked=!!inp.international;
-    ["price","shipCharged","itemCost","postageCost","packaging","otherCosts","promoted","salesTax","targetProfit"].forEach(function(k){ if(inp[k]!==undefined && inp[k]!==null) $(k).value=inp[k]; });
-    $("productName").value=item.name||"";
-    render();
-    $("saveMsg").textContent="Loaded “"+(item.name||"")+"”.";
-    window.scrollTo(0,0);
-  }
-  function deleteCalculation(id){ persistSaved(loadSaved().filter(function(x){ return x.id!==id; })); renderSaved(); }
-  function initSaved(){
-    var ok=storageAvailable();
-    $("storageNote").classList.toggle("hidden", ok);
-    $("saveCalcBtn").disabled=!ok;
-    $("clearSavedBtn").disabled=!ok;
-    renderSaved();
+    if (inp.category) $("category").value = inp.category;
+    $("sellerLevel").value = inp.sellerLevel || "standard";
+    $("storeTier").value = inp.storeTier || "none";
+    $("vatOnFees").checked = !!inp.vatOnFees;
+    $("international").checked = !!inp.international;
+    ["price","shipCharged","itemCost","postageCost","packaging","otherCosts","promoted","salesTax","returnRate","insertionFee","targetProfit"].forEach(function(k){ if (inp[k]!==undefined && inp[k]!==null) $(k).value = inp[k]; });
+    $("productName").value = item.name || "";
+    applyMarket();
+    $("saveMsg").textContent = "Loaded “"+(item.name||"")+"”.";
+    track("calculation_loaded", {});
+    window.scrollTo({ top:0, behavior:"smooth" });
   }
 
-  // events
-  $("saveCalcBtn").addEventListener("click", saveCalculation);
-  $("clearSavedBtn").addEventListener("click", function(){ persistSaved([]); $("saveMsg").textContent="All saved calculations cleared."; renderSaved(); });
-  $("savedList").addEventListener("click", function(ev){
-    var btn=ev.target.closest ? ev.target.closest("button[data-action]") : null;
-    if(!btn) return;
-    if(btn.getAttribute("data-action")==="load") loadCalculation(btn.getAttribute("data-id"));
-    if(btn.getAttribute("data-action")==="delete") deleteCalculation(btn.getAttribute("data-id"));
-  });
-  $("marketplace").addEventListener("change", applyMarket);
+  /* ---------- Sold-price autofill (design preview, sample data) ---------- */
+  var DEMO = {
+    nike:   { label:"Nike Air Force 1 ’07 White, UK 9", median:64,  p25:52,  p75:78,  n:212, sell:0.71, postage:3.49, ukCat:"clothes", usCat:"shoes" },
+    iphone: { label:"iPhone 13, 128GB, unlocked",      median:287, p25:245, p75:320, n:486, sell:0.84, postage:0,    ukCat:"cameras", usCat:"most" },
+    lego:   { label:"LEGO Star Wars Millennium Falcon 75192 (UCS)", median:512, p25:460, p75:585, n:8, sell:0.63, postage:12.50, ukCat:"collect", usCat:"most" },
+    levis:  { label:"Vintage Levi’s 501 jeans, W32 L30", median:38, p25:25, p75:55, n:97, sell:0.41, postage:3.99, ukCat:"clothes", usCat:"most" }
+  };
+  var demoCurrent = null;
+  function gbp(v){ return (v<0?"−£":"£") + Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function runDemo(key){
+    var q = ($("demoQuery").value || "").toLowerCase();
+    if (!key){
+      if (q.indexOf("nike")>-1 || q.indexOf("air force")>-1) key = "nike";
+      else if (q.indexOf("iphone")>-1) key = "iphone";
+      else if (q.indexOf("lego")>-1 || q.indexOf("millennium")>-1 || q.indexOf("falcon")>-1) key = "lego";
+      else if (q.indexOf("levi")>-1 || q.indexOf("501")>-1) key = "levis";
+    }
+    var box = $("demoResult");
+    if (!key || !DEMO[key]){
+      demoCurrent = null;
+      track("sold_price_check", { matched:false });
+      box.innerHTML = '<div class="range-wrap"><p style="margin:0;font-size:14px">No sample data for that search in this preview — in the live build, any description or item ID queries eBay’s sold listings. Try one of the example chips above.</p></div>';
+      return;
+    }
+    var d = DEMO[key]; demoCurrent = d;
+    track("sold_price_check", { matched:true });
+    var lo = Math.max(Math.floor(d.p25*0.75), 1), hi = Math.ceil(d.p75*1.25);
+    var span = hi - lo;
+    var fL = ((d.p25-lo)/span*100), fW = ((d.p75-d.p25)/span*100), mL = ((d.median-lo)/span*100);
+    var r = calc(d.median, d.postage);
+    var expected = r.profit * d.sell;
+    var h = '<div class="range-wrap">';
+    h += '<div style="font-weight:800;font-size:15px">'+d.label+'</div>';
+    h += '<div class="range-track"><div class="range-fill" style="left:'+fL+'%;width:'+fW+'%"></div><div class="range-median" style="left:'+mL+'%"></div></div>';
+    h += '<div class="range-labels"><span>Low '+gbp(d.p25)+'</span><span class="mid">Median '+gbp(d.median)+'</span><span>High '+gbp(d.p75)+'</span></div>';
+    h += '<div class="range-meta">n = '+d.n+' sold in the last 90 days · sell-through '+Math.round(d.sell*100)+'% · typical postage buyers paid '+gbp(d.postage)+' · data as of 2 Dec 2026 (sample)</div>';
+    if (d.n < 10) h += '<div class="amber-note">Only '+d.n+' sales found — treat this as a rough guide, not a price.</div>';
+    h += '<div class="range-meta" style="color:var(--ink)">At the median price, with your costs from below: net profit <strong>'+gbp(r.profit)+'</strong> if it sells · expected profit allowing for sell-through: <strong>'+gbp(expected)+'</strong></div>';
+    h += '<div class="lookup-actions"><button type="button" class="btn btn-primary" id="demoUse">Use median '+gbp(d.median)+' as sale price</button>';
+    h += '<button type="button" class="text-link" data-use="'+d.p25+'">Use low</button><button type="button" class="text-link" data-use="'+d.p75+'">Use high</button></div>';
+    h += '</div>';
+    box.innerHTML = h;
+    $("demoUse").addEventListener("click", function(){ applyDemoPrice(d.median); });
+    box.querySelectorAll("[data-use]").forEach(function(b){ b.addEventListener("click", function(){ applyDemoPrice(parseFloat(b.getAttribute("data-use"))); }); });
+  }
+  function applyDemoPrice(p){
+    if (!demoCurrent) return;
+    track("sold_price_applied", { price:p });
+    $("price").value = p.toFixed(2);
+    $("shipCharged").value = demoCurrent.postage.toFixed(2);
+    var catId = state.market==="UK" ? demoCurrent.ukCat : demoCurrent.usCat;
+    var sel = $("category");
+    for (var i=0;i<sel.options.length;i++){ if (sel.options[i].value===catId){ sel.value = catId; break; } }
+    render();
+    document.getElementById("resultsCard").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  /* ---------- Events ---------- */
+  document.querySelectorAll(".mp-btn").forEach(function(b){ b.addEventListener("click", function(){ setMarket(b.getAttribute("data-mp")); }); });
   $("segPrivate").addEventListener("click", function(){ state.ukSeller="private"; $("segPrivate").setAttribute("aria-pressed","true"); $("segBusiness").setAttribute("aria-pressed","false"); applyMarket(); });
   $("segBusiness").addEventListener("click", function(){ state.ukSeller="business"; $("segBusiness").setAttribute("aria-pressed","true"); $("segPrivate").setAttribute("aria-pressed","false"); applyMarket(); });
-  ["category","price","shipCharged","itemCost","postageCost","packaging","otherCosts","promoted","salesTax","targetProfit","vatOnFees","international"].forEach(function(id){
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  ["category","sellerLevel","storeTier","price","shipCharged","itemCost","postageCost","packaging","otherCosts","promoted","salesTax","targetProfit","returnRate","insertionFee","vatOnFees","international"].forEach(function(id){
+    $(id).addEventListener("input", function(){ noteCalcActivity(); render(); });
+    $(id).addEventListener("change", function(){ noteCalcActivity(); render(); });
+  });
+  ["shopCost","shopListings","shopFree","shopInsertion"].forEach(function(id){
+    $(id).addEventListener("input", renderShop); $(id).addEventListener("change", renderShop);
+  });
+  $("advToggle").addEventListener("click", function(){
+    var body = $("advancedBody");
+    var open = body.classList.toggle("hidden") === false;
+    $("advToggle").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $("sdBand").addEventListener("change", function(){
+    if (!$("sdBand").value) return;
+    $("shipCharged").value = $("sdBand").value;
+    $("postageCost").value = $("sdBand").value;
+    render();
+  });
+  $("breakdown").addEventListener("click", function(ev){
+    var q = ev.target.closest ? ev.target.closest("button[data-exp]") : null;
+    if (!q) return;
+    var row = document.querySelector('[data-exp-row="'+q.getAttribute("data-exp")+'"]');
+    if (row) row.classList.toggle("hidden");
+  });
+  function setHighlight(g){
+    highlightGroup = (highlightGroup === g) ? null : g;
+    document.querySelectorAll("#barLegend button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-group")===highlightGroup ? "true" : "false"); });
+    render();
+  }
+  $("barLegend").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-group]") : null;
+    if (b) setHighlight(b.getAttribute("data-group"));
+  });
+  document.querySelector(".bar").addEventListener("click", function(ev){
+    var s = ev.target.closest ? ev.target.closest("[data-group]") : null;
+    if (s) setHighlight(s.getAttribute("data-group"));
+  });
+  $("scenStrip").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-price]") : null;
+    if (!b) return;
+    $("price").value = parseFloat(b.getAttribute("data-price")).toFixed(2);
+    render();
+  });
+  $("bulkRun").addEventListener("click", runBulk);
+  $("bulkCsv").addEventListener("click", downloadCsv);
+  $("saveCalcBtn").addEventListener("click", saveCalculation);
+  $("clearSavedBtn").addEventListener("click", function(){ savedItems = []; Store.saveAll(savedItems); track("saved_cleared", {}); renderSaved(); });
+  $("savedList").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button[data-action]") : null;
+    if (!btn) return;
+    if (btn.getAttribute("data-action")==="load") loadCalculation(btn.getAttribute("data-id"));
+    if (btn.getAttribute("data-action")==="delete"){ var id = btn.getAttribute("data-id"); savedItems = savedItems.filter(function(x){ return x.id!==id; }); Store.saveAll(savedItems); renderSaved(); }
+  });
+  $("demoRun").addEventListener("click", function(){ runDemo(null); });
+  $("demoQuery").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); runDemo(null); } });
+  document.querySelectorAll(".ex-chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var d = DEMO[ch.getAttribute("data-q")];
+      $("demoQuery").value = d.label;
+      runDemo(ch.getAttribute("data-q"));
+    });
+  });
+  $("feesDownload").addEventListener("click", downloadFeesJson);
+  $("llmsCopy").addEventListener("click", function(){
+    var txt = $("llmsTxt").textContent;
+    function done(){ $("llmsMsg").textContent = "Copied — ready to drop at the site root as llms.txt."; track("llms_txt_copied", {}); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ $("llmsMsg").textContent = "Copy was blocked by the browser — use Download instead."; });
+    else { $("llmsMsg").textContent = "Copy is not available here — use Download instead."; }
+  });
+  $("llmsDownload").addEventListener("click", function(){
+    var blob = new Blob([$("llmsTxt").textContent], { type:"text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "llms.txt";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    track("llms_txt_downloaded", {});
+  });
+  $("logToggle").addEventListener("click", function(){
+    var extra = document.querySelector(".log-extra");
+    var open = extra.classList.toggle("hidden") === false;
+    $("logToggle").textContent = open ? "Show fewer changes" : "See all changes";
+    $("logToggle").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $("saveToolBtn").addEventListener("click", function(){
+    var btn = $("saveToolBtn");
+    var saved = btn.classList.toggle("saved");
+    track("save_tool_clicked", { saved: saved });
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.querySelector(".star").textContent = saved ? "★" : "☆";
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+    $("saveToolMsg").textContent = saved
+      ? "Now press " + (isMac ? "⌘ + D" : "Ctrl + D") + " to finish bookmarking this page. (This click is a tracked analytics event — the bookmark proxy described under Measurement.)"
+      : "";
+  });
+  $("mobileSee").addEventListener("click", function(){
+    document.getElementById("resultsCard").scrollIntoView({ behavior:"smooth", block:"start" });
   });
 
   // view switching: calculator <-> about (hash-based, so Back works)
+  var wasAbout = false;
   function syncView(){
     var about = location.hash === "#about";
+    if (about) track("fee_table_viewed", { marketplace: state.market });
     $("viewCalc").classList.toggle("hidden", about);
     $("viewAbout").classList.toggle("hidden", !about);
-    window.scrollTo(0, 0);
+    if (about !== wasAbout) window.scrollTo(0, 0);
+    wasAbout = about;
   }
   window.addEventListener("hashchange", syncView);
 
   applyMarket();
-  initSaved();
+  Store.list().then(function(items){ savedItems = items; renderSaved(); });
+  renderShop();
   syncView();
 })();
 </script>
