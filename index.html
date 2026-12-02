@@ -252,6 +252,29 @@
     .mobile-bar .btn{margin-left:auto}
     body{padding-bottom:72px}
   }
+
+  /* --- Calculator-only landing: mode tabs + secondary views --- */
+  .compact-hero{margin-top:16px}
+  .compact-hero h1{font-family:var(--serif);font-size:clamp(28px,4.5vw,40px);line-height:1.08;margin:0;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+  .compact-hero .sub{color:var(--muted);margin:8px 0 0;font-size:15.5px;max-width:62ch;line-height:1.55}
+  .compact-hero .meta-line{font-size:13px;color:var(--muted);margin-top:8px}
+  .compact-hero .meta-line a{color:var(--link)}
+  .mode-tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:5px;margin-top:18px}
+  .mode-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;cursor:pointer;border-radius:12px;padding:12px 10px;text-align:left;min-height:56px}
+  .mode-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.14)}
+  .mode-tabs .mt-title{display:block;font-weight:800;font-size:15px;line-height:1.2}
+  .mode-tabs .mt-sub{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .mode-tabs button[aria-selected="true"] .mt-sub{color:var(--muted)}
+  @media (max-width:560px){.mode-tabs{flex-direction:column}.mode-tabs button{text-align:left}}
+  .secondary-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .secondary-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+  .secondary-nav a:hover{border-color:var(--brand)}
+  .secondary-nav a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .view-head{margin-top:18px}
+  .view-head h1{font-family:var(--serif);font-size:clamp(26px,4vw,36px);margin:6px 0 4px;font-weight:600;letter-spacing:-.015em}
+  .view-head p{color:var(--muted);margin:0;max-width:68ch;line-height:1.6}
+  .back-link{color:var(--link);font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;padding:10px 0}
+  .back-link:hover{text-decoration:underline}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important}
@@ -288,26 +311,26 @@
 
 <div class="wrap">
 <main id="viewCalc">
-  <section class="hero">
-    <p class="kicker">Free · UK &amp; US · No sign-up</p>
-    <h1>What will you actually keep?</h1>
-    <p class="sub">The eBay profit calculator that shows every fee, checked against eBay’s published rates — before you list. Built for active sellers and people starting a selling business.</p>
-    <div class="trust">
-      <a href="#about"><span class="ck" aria-hidden="true">✓</span> Rates checked 1 Dec 2026</a>
-      <a href="#about"><span class="ck" aria-hidden="true">✓</span> £0 fees for UK private sellers</a>
-      <a href="#about"><span class="ck" aria-hidden="true">✓</span> Matches eBay’s own worked examples</a>
-    </div>
-    <div class="seg mp-hero" role="group" aria-label="Marketplace">
+  <section class="compact-hero">
+    <h1>eBay profit calculator</h1>
+    <p class="sub">Enter your prices and costs — see exactly what you keep after every eBay fee. Updates live as you type.</p>
+    <p class="meta-line">Free · UK &amp; US · No sign-up · <a href="#about">Rates checked 1 Dec 2026</a> · UK private sellers pay £0 final value fees</p>
+    <div class="seg mp-hero" role="group" aria-label="Marketplace" style="margin-top:12px">
       <button type="button" class="mp-btn" data-mp="UK" aria-pressed="true">🇬🇧 UK · £</button>
       <button type="button" class="mp-btn" data-mp="US" aria-pressed="false">🇺🇸 US · $</button>
     </div>
     <p class="save-msg" id="saveToolMsg" aria-live="polite" style="margin-top:8px"></p>
   </section>
 
+
+  <div class="mode-tabs" role="tablist" aria-label="Calculator mode">
+    <button type="button" role="tab" id="tabStandard" aria-selected="true" aria-controls="panelStandard"><span class="mt-title">Standard calculator</span><span class="mt-sub">You know your prices — type them in and get your profit.</span></button>
+    <button type="button" role="tab" id="tabAdvanced" aria-selected="false" aria-controls="panelAdvanced"><span class="mt-title">Advanced — from a link</span><span class="mt-sub">Paste a link or describe the item — we look up what it sells for.</span></button>
+  </div>
+  <div id="panelAdvanced" class="hidden">
   <section class="autofill" aria-labelledby="h-unique">
-    <span class="tag-unique">Only here</span>
     <h2 id="h-unique" style="margin-top:8px">What will it actually sell for?</h2>
-    <p class="hint">Every other calculator assumes you already know your sale price — the number sellers guess worst. This one looks it up from eBay’s sold listings: the typical price range, how many sold, and how likely it is to sell — then fills the price into the calculator below. No rival web calculator does this end-to-end.</p>
+    <p class="hint">Don’t guess your sale price. Look it up from eBay’s sold listings — typical range, how many sold, and how likely it is to sell — then drop it straight into the calculator below.</p>
     <div class="lookup-row">
       <input type="text" id="demoQuery" placeholder="e.g. iPhone 13 128GB, used — or paste an eBay item ID / URL" autocomplete="off" aria-label="Describe the item, or paste an eBay item ID or URL">
       <button type="button" class="btn btn-primary" id="demoRun">Check sold prices</button>
@@ -321,8 +344,9 @@
     </div>
     <span class="demo-note">Design preview — sample UK data (£) showing how the result will look; the live build queries eBay’s official sold-listings data</span>
     <div id="demoResult" aria-live="polite"></div>
-    <p style="font-size:12.5px;color:var(--ink);opacity:.65;margin:12px 0 0">How it will work: one small backend endpoint holds the eBay developer credentials, queries the official sold-listings data, caches results per search and returns the summary — no seller login, no scraping. Figures are estimates: the sample size and data date are always shown, because sold data is noisy for rare items.</p>
   </section>
+  </div>
+  <div id="panelStandard"></div>
 
   <div class="calc-grid">
     <!-- INPUTS -->
@@ -514,17 +538,37 @@
     </section>
   </div>
 
-  <section class="section" aria-labelledby="h-saved" style="margin-top:26px">
-    <h2 id="h-saved" style="font-size:19px">Saved calculations</h2>
-    <p class="lede">Name a product in step 2 and press “Save calculation” — it lands here as a card with its profit badge. Saves are kept on this device; when accounts launch, this same list syncs to your account.</p>
+
+  <nav class="secondary-nav" aria-label="More tools and information">
+    <a href="#saved" data-nav="saved">Saved calculations</a>
+    <a href="#tools" data-nav="tools">Bulk pricing &amp; Shop check</a>
+    <a href="#about" data-nav="about">Fees, About &amp; fee updates</a>
+    <a href="#more" data-nav="more">Roadmap &amp; more info</a>
+  </nav>
+</main>
+
+
+<div id="viewSaved" class="hidden">
+  <div class="view-head"><a class="back-link" href="#">← Back to calculator</a><h1>Saved calculations</h1><p>Calculations you saved from the calculator. They stay on this device.</p></div>
+  <section class="section" aria-labelledby="h-saved" style="margin-top:18px">
+    <h2 id="h-saved" class="hidden" style="font-size:19px">Saved calculations</h2>
+    <p class="lede">Name a product in the calculator and press “Save calculation” — it lands here as a card with its profit badge.</p>
     <div class="saved-grid" id="savedList"></div>
     <div style="margin-top:12px"><button type="button" id="clearSavedBtn" class="btn btn-sm">Clear all saved</button></div>
   </section>
 
+  <nav class="secondary-nav" aria-label="More tools and information">
+    <a href="#">Calculator</a><a href="#tools">Bulk pricing &amp; Shop check</a><a href="#about">Fees, About &amp; fee updates</a><a href="#more">Roadmap &amp; more info</a>
+  </nav>
+</div>
+
+<div id="viewTools" class="hidden">
+  <div class="view-head"><a class="back-link" href="#">← Back to calculator</a><h1>Bulk pricing &amp; Shop check</h1><p>Extra tools for pricing a batch or checking whether a Shop pays for itself. They use the calculator’s seller, category and fee settings.</p></div>
+  <div style="margin-top:18px"></div>
   <div class="plan-cols" style="margin-top:26px">
     <section class="card" aria-labelledby="h-bulk">
       <h2 id="h-bulk">Bulk pricing <span class="tag-new">New</span></h2>
-      <p class="hint">Pricing a batch of stock? One line per item: <strong>name, sale price, item cost, postage you pay</strong> — add a 5th column for postage charged if it isn’t free. Uses the seller, category and fee settings above.</p>
+      <p class="hint">Pricing a batch of stock? One line per item: <strong>name, sale price, item cost, postage you pay</strong> — add a 5th column for postage charged if it isn’t free. Uses the seller, category and fee settings from the calculator.</p>
       <textarea id="bulkInput" rows="5" spellcheck="false" aria-label="Bulk items, one per line">Denim jacket, 45.00, 18.00, 3.49, 3.99
 Trainers UK 9, 60.00, 25.00, 4.20, 0
 Board game, 22.50, 8.00, 3.10, 2.99</textarea>
@@ -541,7 +585,7 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
 
     <section class="card" aria-labelledby="h-shop">
       <h2 id="h-shop">Does a Shop pay for itself? <span class="tag-new">New</span></h2>
-      <p class="hint">In the UK a Shop subscription no longer reduces final value fees — it changes your free-listing allowance. So the honest check: does it cost less than the insertion fees it saves you? (US sellers: pick a Store tier in step 1 — the calculator then uses the lower Store fee rates directly.)</p>
+      <p class="hint">In the UK a Shop subscription no longer reduces final value fees — it changes your free-listing allowance. So the honest check: does it cost less than the insertion fees it saves you? (US sellers: pick a Store tier in the calculator — it then uses the lower Store fee rates directly.)</p>
       <div class="row2">
         <div class="field">
           <label for="shopCost">Shop subscription / month</label>
@@ -566,22 +610,13 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
     </section>
   </div>
 
-  <section class="card" style="margin-top:26px" aria-labelledby="h-log">
-    <h2 id="h-log">Fee-change log</h2>
-    <p class="hint">The cheapest trust feature there is — Investomatica keeps one; most rivals don’t. When eBay moves a rate, it lands here and the calculator updates the same day.</p>
-    <table class="log-table" aria-label="Recent eBay fee changes">
-      <tbody>
-        <tr><td>1 Sep 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK Simple Delivery</strong> repriced by parcel size and value band for private sellers — £2.70 large letter up to £7.19 for 10–20kg (items under £75).</td></tr>
-        <tr><td>12 Feb 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK category fee increases</strong> for business sellers; per-order fee over £10 rose from 30p to 40p.</td></tr>
-        <tr><td>15 Apr 2025</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>Simple Delivery became mandatory</strong> for UK private sellers on eligible items up to £750.</td></tr>
-        <tr class="log-extra hidden"><td>30 Sep 2024</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK private sellers stopped paying final value fees</strong> — the change several rival calculators were still getting wrong a year later.</td></tr>
-      </tbody>
-    </table>
-    <button type="button" class="text-link" id="logToggle" aria-expanded="false">See all changes</button>
-  </section>
+  <nav class="secondary-nav" aria-label="More tools and information">
+    <a href="#">Calculator</a><a href="#saved">Saved calculations</a><a href="#about">Fees, About &amp; fee updates</a><a href="#more">Roadmap &amp; more info</a>
+  </nav>
+</div>
 
-
-
+<div id="viewMore" class="hidden">
+  <div class="view-head"><a class="back-link" href="#">← Back to calculator</a><h1>Roadmap &amp; more info</h1><p>Background, plans and how this tool is measured and built — kept off the calculator on purpose.</p></div>
   <section class="section" aria-labelledby="h-track">
     <h2 id="h-track">Measurement: know whether it’s working</h2>
     <p class="lede">Analytics events are wired into this build: every action in the list below pushes a named event to the page’s data layer, so <strong>Google Analytics 4</strong> (free; its returning-visitor and traffic-source reports are exactly what we need) picks them up the moment its tag is added on the live domain — no further code changes. A privacy-light alternative such as Plausible or Umami can run off the same event plan.</p>
@@ -685,7 +720,11 @@ margin, break-even and target price after all eBay fees.
   </section>
 
   <p class="foot">Sources: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay Seller Center — Seller fees</a> · <a href="https://investomatica.com/ebay-calculator/united-kingdom" target="_blank" rel="noopener">Investomatica UK calculator &amp; fee-change notes</a> · <a href="https://lockerrules.co.uk/compare/courier-prices-by-weight-2026" target="_blank" rel="noopener">LockerRules — Simple Delivery rate card</a> · <a href="https://www.brandsku.com/articles/ebay-selling-fees-calculator" target="_blank" rel="noopener">BrandSKU — 12 calculators tested (Nov 2026)</a> · <a href="https://www.zikanalytics.com/blog/best-ebay-fee-calculators/" target="_blank" rel="noopener">ZIK — best eBay fee calculators round-up</a> · <a href="https://www.salecalc.com/ebay" target="_blank" rel="noopener">SaleCalc</a> · <a href="https://www.zikanalytics.com/ebay-fee-calculator" target="_blank" rel="noopener">ZIK calculator</a> · <a href="https://www.ebayfeescalculator.com/" target="_blank" rel="noopener">eBayFeesCalculator.com</a> · <a href="https://www.vaultseller.co.uk/" target="_blank" rel="noopener">VaultSeller</a>. Competitor findings from the research report of 2 Dec 2026; colour palette from the colour research of 2 Dec 2026.</p>
-</main>
+
+  <nav class="secondary-nav" aria-label="More tools and information">
+    <a href="#">Calculator</a><a href="#saved">Saved calculations</a><a href="#tools">Bulk pricing &amp; Shop check</a><a href="#about">Fees, About &amp; fee updates</a>
+  </nav>
+</div>
 
 <div id="viewAbout" class="hidden">
   <p style="margin:18px 0 14px"><a class="head-link" href="#" style="padding-left:0">← Back to calculator</a></p>
@@ -710,6 +749,23 @@ margin, break-even and target price after all eBay fees.
   <section style="margin-top:22px">
     <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">Sources</h2>
     <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:0;max-width:72ch">eBay’s published selling-fee pages for the UK and US, checked 1 Dec 2026 — US: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener" style="color:var(--link)">eBay Seller Center — Seller fees</a>; UK rates as published on eBay.co.uk “Fees for business sellers” and “Fees for private sellers”. Simple Delivery bands: <a href="https://lockerrules.co.uk/compare/courier-prices-by-weight-2026" target="_blank" rel="noopener" style="color:var(--link)">LockerRules rate card</a>.</p>
+  </section>
+
+  <section style="margin-top:26px">
+    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">Fee-change log</h2>
+  <section class="card"  aria-labelledby="h-log">
+    
+    <p class="hint">The cheapest trust feature there is — Investomatica keeps one; most rivals don’t. When eBay moves a rate, it lands here and the calculator updates the same day.</p>
+    <table class="log-table" aria-label="Recent eBay fee changes">
+      <tbody>
+        <tr><td>1 Sep 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK Simple Delivery</strong> repriced by parcel size and value band for private sellers — £2.70 large letter up to £7.19 for 10–20kg (items under £75).</td></tr>
+        <tr><td>12 Feb 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK category fee increases</strong> for business sellers; per-order fee over £10 rose from 30p to 40p.</td></tr>
+        <tr><td>15 Apr 2025</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>Simple Delivery became mandatory</strong> for UK private sellers on eligible items up to £750.</td></tr>
+        <tr class="log-extra hidden"><td>30 Sep 2024</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK private sellers stopped paying final value fees</strong> — the change several rival calculators were still getting wrong a year later.</td></tr>
+      </tbody>
+    </table>
+    <button type="button" class="text-link" id="logToggle" aria-expanded="false">See all changes</button>
+  </section>
   </section>
 </div>
 </div><!-- /wrap -->
@@ -1177,7 +1233,7 @@ margin, break-even and target price after all eBay fees.
     savedItems.unshift({ id:String(Date.now())+"-"+savedItems.length, user_id:null, name:name, created_at:new Date().toISOString(), inputs:collectInputs(), profit:r.profit, margin:r.revenue>0 ? (r.profit/r.revenue*100) : 0, currency: state.market==="UK" ? "GBP" : "USD", cur:sym() });
     Store.saveAll(savedItems);
     track("calculation_saved", { marketplace: state.market });
-    $("saveMsg").textContent = "Saved “"+name+"”.";
+    $("saveMsg").textContent = "Saved “"+name+"” — find it under Saved calculations at the bottom of this page.";
     $("productName").value = "";
     renderSaved();
   }
@@ -1224,6 +1280,8 @@ margin, break-even and target price after all eBay fees.
     applyMarket();
     $("saveMsg").textContent = "Loaded “"+(item.name||"")+"”.";
     track("calculation_loaded", {});
+    if (location.hash) location.hash = "";
+    syncView();
     window.scrollTo({ top:0, behavior:"smooth" });
   }
 
@@ -1387,15 +1445,37 @@ margin, break-even and target price after all eBay fees.
     document.getElementById("resultsCard").scrollIntoView({ behavior:"smooth", block:"start" });
   });
 
-  // view switching: calculator <-> about (hash-based, so Back works)
-  var wasAbout = false;
+  // Calculator mode: Standard (type prices) vs Advanced (from a link / lookup)
+  function setMode(advanced){
+    $("tabStandard").setAttribute("aria-selected", advanced ? "false" : "true");
+    $("tabAdvanced").setAttribute("aria-selected", advanced ? "true" : "false");
+    $("panelAdvanced").classList.toggle("hidden", !advanced);
+    if (advanced) track("advanced_mode_opened", {});
+    if (advanced){ var q = $("demoQuery"); if (q) q.focus(); }
+  }
+  $("tabStandard").addEventListener("click", function(){ setMode(false); });
+  $("tabAdvanced").addEventListener("click", function(){ setMode(true); });
+
+  // View switching: calculator is the landing view; everything else lives
+  // behind secondary links (hash-based, so Back works)
+  var currentView = "calc";
   function syncView(){
-    var about = location.hash === "#about";
-    if (about) track("fee_table_viewed", { marketplace: state.market });
-    $("viewCalc").classList.toggle("hidden", about);
-    $("viewAbout").classList.toggle("hidden", !about);
-    if (about !== wasAbout) window.scrollTo(0, 0);
-    wasAbout = about;
+    var h = location.hash;
+    var view = "calc";
+    if (h === "#about") view = "about";
+    else if (h === "#saved") view = "saved";
+    else if (h === "#tools") view = "tools";
+    else if (h === "#more") view = "more";
+    if (view === "about") track("fee_table_viewed", { marketplace: state.market });
+    $("viewCalc").classList.toggle("hidden", view !== "calc");
+    $("viewAbout").classList.toggle("hidden", view !== "about");
+    $("viewSaved").classList.toggle("hidden", view !== "saved");
+    $("viewTools").classList.toggle("hidden", view !== "tools");
+    $("viewMore").classList.toggle("hidden", view !== "more");
+    var mb = $("mobileBar");
+    if (mb) mb.style.display = view === "calc" ? "" : "none";
+    if (view !== currentView) window.scrollTo(0, 0);
+    currentView = view;
   }
   window.addEventListener("hashchange", syncView);
 
