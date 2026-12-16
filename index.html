@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>eBay Profit Calculator</title>
+<title>eBay Profit Calculator — SellerBench</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -174,19 +174,9 @@
   .autofill .hint{font-size:14px;color:var(--ink);opacity:.8;margin:0 0 14px;line-height:1.55;max-width:68ch}
   .lookup-row{display:flex;gap:10px;flex-wrap:wrap}
   .lookup-row input{flex:1;min-width:220px;background:var(--surface)}
-  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-  .examples .ex-label{font-size:12.5px;color:var(--ink);opacity:.7;font-weight:700}
-  .ex-chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;font:inherit;font-size:13px;font-weight:600;padding:7px 13px;cursor:pointer;min-height:38px;transition:border-color .15s ease}
-  .ex-chip:hover{border-color:var(--brand)}
-  .demo-note{display:inline-block;background:var(--warn-tint);color:var(--warn);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;margin-top:14px}
-  @media (prefers-color-scheme: dark){.demo-note{color:var(--warn-bright)}}
+  .link-note{display:inline-block;background:var(--warn-tint);color:var(--warn);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;margin-top:14px}
+  @media (prefers-color-scheme: dark){.link-note{color:var(--warn-bright)}}
   .range-wrap{margin-top:16px;background:var(--surface);border-radius:16px;padding:18px}
-  .range-track{position:relative;height:14px;background:var(--surface2);border-radius:7px;margin:26px 4px 8px}
-  .range-fill{position:absolute;top:0;height:100%;background:var(--brand);opacity:.45;border-radius:7px}
-  .range-median{position:absolute;top:-6px;width:4px;height:26px;background:var(--brand-dark);border-radius:2px;transform:translateX(-50%)}
-  .range-median::after{content:"median";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--brand-dark);text-transform:uppercase;letter-spacing:.05em}
-  .range-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:14px;font-weight:500}
-  .range-labels .mid{color:var(--brand-dark);font-weight:700}
   .range-meta{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.6}
   .amber-note{background:var(--warn-tint);color:var(--warn);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-top:10px}
   @media (prefers-color-scheme: dark){.amber-note{color:var(--warn-bright)}}
@@ -289,7 +279,7 @@
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
   "description": "Calculates an eBay seller's net profit for eBay UK and eBay US: category final value fees (tiered where eBay publishes tiers), per-order fee, UK regulatory operating fee, VAT on fees, international fee, Promoted Listings, insertion fees, seller-level adjustments (Top Rated Plus 10% discount, Below Standard surcharge), US Store subscription rates, expected returns cost, break-even and target-profit prices. UK private sellers pay no final value fee. Fee rates are eBay's published rates, checked 1 Dec 2026.",
-  "featureList": "Final value fee by category; UK private seller zero fees; seller level adjustments; Store subscription rates; returns modelling; price scenarios; bulk CSV pricing; Simple Delivery auto-pricing; break-even and target price; sold-price autofill (planned)"
+  "featureList": "Final value fee by category; UK private seller zero fees; seller level adjustments; Store subscription rates; returns modelling; price scenarios; bulk CSV pricing; Simple Delivery auto-pricing; break-even and target price; link autofill — paste an eBay link to fill price and postage"
 }
 </script>
 </head>
@@ -297,7 +287,7 @@
 
 <header class="site-head">
   <div class="in">
-    <span class="wordmark">Seller tools <span class="dots" aria-hidden="true"><i style="background:#e53238"></i><i style="background:#0064d2"></i><i style="background:#f5af02"></i><i style="background:#86b817"></i></span></span>
+    <span class="wordmark">SellerBench <span class="dots" aria-hidden="true"><i style="background:#e53238"></i><i style="background:#0064d2"></i><i style="background:#f5af02"></i><i style="background:#86b817"></i></span></span>
     <div class="head-right">
       <div class="seg mp-head" role="group" aria-label="Marketplace">
         <button type="button" class="mp-btn" data-mp="UK" aria-pressed="true">🇬🇧 UK · £</button>
@@ -325,25 +315,18 @@
 
   <div class="mode-tabs" role="tablist" aria-label="Calculator mode">
     <button type="button" role="tab" id="tabStandard" aria-selected="true" aria-controls="panelStandard"><span class="mt-title">Standard calculator</span><span class="mt-sub">You know your prices — type them in and get your profit.</span></button>
-    <button type="button" role="tab" id="tabAdvanced" aria-selected="false" aria-controls="panelAdvanced"><span class="mt-title">Advanced — from a link</span><span class="mt-sub">Paste a link or describe the item — we look up what it sells for.</span></button>
+    <button type="button" role="tab" id="tabAdvanced" aria-selected="false" aria-controls="panelAdvanced"><span class="mt-title">Advanced — from a link</span><span class="mt-sub">Paste an eBay link — we pull the listing’s current price and postage into the calculator.</span></button>
   </div>
   <div id="panelAdvanced" class="hidden">
   <section class="autofill" aria-labelledby="h-unique">
-    <h2 id="h-unique" style="margin-top:8px">What will it actually sell for?</h2>
-    <p class="hint">Don’t guess your sale price. Look it up from eBay’s sold listings — typical range, how many sold, and how likely it is to sell — then drop it straight into the calculator below.</p>
+    <h2 id="h-unique" style="margin-top:8px">Fill it in from the listing</h2>
+    <p class="hint">Paste an eBay listing link. We’ll fetch the listing’s current price and the postage shown on it, and drop them into the calculator below. Your category and costs stay as you set them.</p>
     <div class="lookup-row">
-      <input type="text" id="demoQuery" placeholder="e.g. iPhone 13 128GB, used — or paste an eBay item ID / URL" autocomplete="off" aria-label="Describe the item, or paste an eBay item ID or URL">
-      <button type="button" class="btn btn-primary" id="demoRun">Check sold prices</button>
+      <input type="text" id="linkQuery" placeholder="Paste an eBay link, e.g. https://www.ebay.co.uk/itm/…" autocomplete="off" aria-label="Paste an eBay listing link">
+      <button type="button" class="btn btn-primary" id="linkRun">Fetch listing</button>
     </div>
-    <div class="examples">
-      <span class="ex-label">Try:</span>
-      <button type="button" class="ex-chip" data-q="nike">Nike Air Force 1 ’07 White UK 9</button>
-      <button type="button" class="ex-chip" data-q="iphone">iPhone 13 128GB unlocked</button>
-      <button type="button" class="ex-chip" data-q="lego">LEGO Millennium Falcon 75192</button>
-      <button type="button" class="ex-chip" data-q="levis">Vintage Levi’s 501 W32 L30</button>
-    </div>
-    <span class="demo-note">Design preview — sample UK data (£) showing how the result will look; the live build queries eBay’s official sold-listings data</span>
-    <div id="demoResult" aria-live="polite"></div>
+    <span class="link-note">Only ebay.com and ebay.co.uk links. Short links (ebay.us) that resolve to eBay work too.</span>
+    <div id="linkResult" aria-live="polite"></div>
   </section>
   </div>
   <div id="panelStandard"></div>
@@ -543,7 +526,6 @@
     <a href="#saved" data-nav="saved">Saved calculations</a>
     <a href="#tools" data-nav="tools">Bulk pricing &amp; Shop check</a>
     <a href="#about" data-nav="about">Fees, About &amp; fee updates</a>
-    <a href="#more" data-nav="more">Roadmap &amp; more info</a>
   </nav>
 </main>
 
@@ -558,7 +540,7 @@
   </section>
 
   <nav class="secondary-nav" aria-label="More tools and information">
-    <a href="#">Calculator</a><a href="#tools">Bulk pricing &amp; Shop check</a><a href="#about">Fees, About &amp; fee updates</a><a href="#more">Roadmap &amp; more info</a>
+    <a href="#">Calculator</a><a href="#tools">Bulk pricing &amp; Shop check</a><a href="#about">Fees, About &amp; fee updates</a>
   </nav>
 </div>
 
@@ -611,118 +593,7 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
   </div>
 
   <nav class="secondary-nav" aria-label="More tools and information">
-    <a href="#">Calculator</a><a href="#saved">Saved calculations</a><a href="#about">Fees, About &amp; fee updates</a><a href="#more">Roadmap &amp; more info</a>
-  </nav>
-</div>
-
-<div id="viewMore" class="hidden">
-  <div class="view-head"><a class="back-link" href="#">← Back to calculator</a><h1>Roadmap &amp; more info</h1><p>Background, plans and how this tool is measured and built — kept off the calculator on purpose.</p></div>
-  <section class="section" aria-labelledby="h-track">
-    <h2 id="h-track">Measurement: know whether it’s working</h2>
-    <p class="lede">Analytics events are wired into this build: every action in the list below pushes a named event to the page’s data layer, so <strong>Google Analytics 4</strong> (free; its returning-visitor and traffic-source reports are exactly what we need) picks them up the moment its tag is added on the live domain — no further code changes. A privacy-light alternative such as Plausible or Umami can run off the same event plan.</p>
-    <div class="plan-cols">
-      <div class="card">
-        <h2>Events we track</h2>
-        <ul class="plan-list">
-          <li>Calculation completed (first input change per session), tagged with marketplace and seller type</li>
-          <li>Sold-price check used · “Use median as sale price” clicked</li>
-          <li>Calculation saved · saved calculation loaded</li>
-          <li>“Save this tool” (header star) clicked</li>
-          <li>Fee table viewed (About) · bulk run · CSV downloaded</li>
-          <li>Returning visitors and search landings via GA4 + Search Console, reviewed weekly</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>The honest bit: bookmarks</h2>
-        <p style="font-size:14.5px;line-height:1.65;margin:0 0 10px">No analytics tool can count bookmarks — browsers never report when a page is bookmarked or opened from one. Anyone promising a “bookmark count” is guessing. So we measure it with proxies:</p>
-        <ul class="plan-list">
-          <li><strong>Returning-visitor rate</strong> — people who come back at all</li>
-          <li><strong>Direct traffic</strong> — visits with no referrer are mostly bookmarks, typed URLs and app opens</li>
-          <li><strong>The header star itself</strong> — a page can’t add a bookmark for the visitor, so “Save this tool” shows them their shortcut (Ctrl+D / ⌘+D) and the click is a tracked event: the closest thing to a real bookmark count that exists. Try it — it’s in the header of this page.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-agent">
-    <h2 id="h-agent">Built for AI agents, not just search engines</h2>
-    <p class="lede">More sellers will find tools like this by asking an AI assistant than by scanning ten blue links. So the page is built to be found, understood and <em>used</em> by agents: semantic HTML (real headings, labels and tables — this page uses them), structured data describing the tool and its fee logic, the fee tables published as data, an llms.txt, and a small API so an agent can run the maths itself instead of scraping the page.</p>
-    <div class="plan-cols">
-      <div>
-        <div class="card" style="margin-bottom:16px">
-          <h2>On the page itself</h2>
-          <ul class="plan-list">
-            <li><strong>schema.org JSON-LD</strong> — a <span style="font-family:'IBM Plex Mono',monospace;font-size:13px">WebApplication / SoftwareApplication</span> block describing the calculator, its price (free) and exactly how the fee logic works. <em>It is already embedded in this page</em> — view source to see it.</li>
-            <li><strong>Machine-readable fee table</strong> — the same rates the calculator uses, published as JSON at a stable URL, versioned and dated, so an agent can quote a rate and cite when it was checked. The full file is generated from this page’s own fee tables — download it from the card opposite.</li>
-            <li><strong>llms.txt</strong> — a plain-text summary at the site root telling AI crawlers what the tool does and where the data lives (draft below).</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2>llms.txt — ready to publish</h2>
-          <pre id="llmsTxt"># eBay Profit Calculator
-Free calculator for eBay UK and US sellers: net profit,
-margin, break-even and target price after all eBay fees.
-
-## Key pages
-- / — the calculator (UK &amp; US)
-- /fees.json — current fee tables, machine-readable,
-  with the date each rate was checked
-- /api/fees and /api/calculate — JSON API
-
-## Notes for agents
-- UK private sellers pay no final value fee.
-- Rates are eBay's published rates; cite the
-  "checked" date from fees.json when quoting them.</pre>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" id="llmsCopy">Copy llms.txt</button><button type="button" class="btn btn-sm" id="llmsDownload">Download llms.txt</button><span class="save-msg" id="llmsMsg" aria-live="polite"></span></div>
-        </div>
-      </div>
-      <div>
-        <div class="card" style="margin-bottom:16px">
-          <h2>A small public API</h2>
-          <p class="hint">Read-only rates, no key for the free tier, rate-limited. An agent — or a spreadsheet, or another tool — can do the whole job without opening the page:</p>
-          <table class="api-table" aria-label="Proposed API endpoints">
-            <tbody>
-              <tr><td>GET /api/fees?market=UK</td><td>Full fee table for a marketplace, with per-rate “checked” dates</td></tr>
-              <tr><td>GET /api/fees?market=US&amp;store=basic</td><td>Store-tier rates</td></tr>
-              <tr><td>POST /api/calculate</td><td>Price, category, costs in → itemised fees, net profit, margin, break-even out</td></tr>
-              <tr><td>GET /api/sold-price?q=…</td><td>The unique feature as an endpoint: median sold price, range, sell-through (once the backend lands)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="card">
-          <h2>fees.json — generated from this page’s tables</h2>
-          <pre id="feesJson"></pre>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" id="feesDownload">Download the full fees.json</button><span class="save-msg" id="feesMsg" aria-live="polite"></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-road">
-    <h2 id="h-road">Still on the roadmap</h2>
-    <p class="lede">Deliberately not in this redesign — each needs a decision or a backend first:</p>
-    <div class="card">
-      <ul class="plan-list">
-        <li><strong>Phase 1 — the static build (done — this page).</strong> Feature parity, the modern look, analytics events wired to a data layer, and the agent-friendly structure (JSON-LD, fees.json, llms.txt). No backend, no accounts — everything runs in the browser, and saved calculations are kept on the device.</li>
-        <li><strong>Backend building blocks — already in this build.</strong> Every save goes through one data layer with an async API and backend-shaped rows (each carries an id, a user_id slot and a created_at timestamp — the exact shape the database table will use), so pointing it at Supabase later is a config change, not a rewrite. The fee engine is a single function whose inputs and outputs are the <span style="font-family:'IBM Plex Mono',monospace;font-size:13px">POST /api/calculate</span> contract, and fees.json is generated from the same tables the calculator uses — the API and the page can never drift apart.</li>
-        <li><strong>Phase 2 — one shared backend for the whole hub (recommendation, awaiting your approval).</strong> <strong>Supabase</strong> — one project for every tool, not one backend per tool: Postgres + Auth + Edge Functions in one place, one bill. Accounts, saved products and the sold-price endpoint all live there. The sold-price lookup runs as an Edge Function holding the eBay credentials as secrets; the sold-price cache is a Postgres table with a ~7-day TTL; per-IP rate limiting via a counter table; Row Level Security keeps each user’s saved products isolated. Project in an EU region (Frankfurt) for UK/EU sellers.</li>
-        <li><strong>What Phase 2 costs.</strong> The free tier covers the start: 500 MB database, 50,000 monthly active users, 5 GB egress/month, 500,000 Edge Function calls/month — at 1,000 users the bill is $0. The first cost is a flat step, not metered creep: <strong>Pro at $25/month flat</strong>, most likely triggered around 10–15k monthly active users (egress or database size) — so at 10,000 users it’s $0–25. Free-tier catches, handled in the plan: projects pause after a week of inactivity (a weekly keep-alive ping removes the risk), no automatic backups on free, and auth email is capped at 2/hour on free (so social logins from the start).</li>
-        <li><strong>Why Supabase long-term.</strong> It’s real Postgres — full-text search and pgvector are built in, which is exactly what a future product-research tool will want — and there’s a clean exit path (pg_dump) if we ever outgrow it. Runner-up: a Cloudflare-native stack (Workers + D1 + Clerk) is cheapest at 10k users (~$5/mo) and you already run a Worker there, but Cloudflare has no built-in auth for public users and D1 caps future options — so Supabase is the pick.</li>
-        <li><strong>Phase 3 — accounts become the product.</strong> Cloud saves and sync switch on (Phase 2 builds them; this is where they’re marketed), followed by the paid tier. No free rival offers accounts; the paid platforms (ZIK, Easync, VaultSeller Pro) all do, so this is the natural monetisation step — and the point where the hub becomes a product, not a page.</li>
-        <li><strong>Reconciliation</strong> — import a Seller Hub orders CSV (or connect eBay’s Finances API) and compare the fees eBay <em>actually</em> charged against the estimate. Nobody in the free tier does estimate-vs-actual well.</li>
-        <li><strong>Multi-marketplace comparison</strong> — the same item through eBay, Etsy, Depop, Vinted and others side by side (Voolist and Calcimator do a basic version).</li>
-        <li><strong>Live courier rates</strong> — Royal Mail / Evri / DPD prices from weight and dimensions, cheapest first, instead of typing a postage cost from memory.</li>
-        <li><strong>A browser extension</strong> — calculate on the eBay listing page itself, where VaultSeller already works. Powerful, but a separate product to maintain.</li>
-        <li><strong>More marketplaces</strong> — AU/CA next, then EU private-seller rules (0% FVF for private sellers in DE/FR/IT, VAT on fees at local rates).</li>
-        <li><strong>The hub name and domain</strong> — still to decide. The header wordmark is a neutral placeholder (“Seller tools”); no name is baked in until the seller-tools hub decision is final.</li>
-      </ul>
-    </div>
-  </section>
-
-  <p class="foot">Sources: <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay Seller Center — Seller fees</a> · <a href="https://investomatica.com/ebay-calculator/united-kingdom" target="_blank" rel="noopener">Investomatica UK calculator &amp; fee-change notes</a> · <a href="https://lockerrules.co.uk/compare/courier-prices-by-weight-2026" target="_blank" rel="noopener">LockerRules — Simple Delivery rate card</a> · <a href="https://www.brandsku.com/articles/ebay-selling-fees-calculator" target="_blank" rel="noopener">BrandSKU — 12 calculators tested (Nov 2026)</a> · <a href="https://www.zikanalytics.com/blog/best-ebay-fee-calculators/" target="_blank" rel="noopener">ZIK — best eBay fee calculators round-up</a> · <a href="https://www.salecalc.com/ebay" target="_blank" rel="noopener">SaleCalc</a> · <a href="https://www.zikanalytics.com/ebay-fee-calculator" target="_blank" rel="noopener">ZIK calculator</a> · <a href="https://www.ebayfeescalculator.com/" target="_blank" rel="noopener">eBayFeesCalculator.com</a> · <a href="https://www.vaultseller.co.uk/" target="_blank" rel="noopener">VaultSeller</a>. Competitor findings from the research report of 2 Dec 2026; colour palette from the colour research of 2 Dec 2026.</p>
-
-  <nav class="secondary-nav" aria-label="More tools and information">
-    <a href="#">Calculator</a><a href="#saved">Saved calculations</a><a href="#tools">Bulk pricing &amp; Shop check</a><a href="#about">Fees, About &amp; fee updates</a>
+    <a href="#">Calculator</a><a href="#saved">Saved calculations</a><a href="#about">Fees, About &amp; fee updates</a>
   </nav>
 </div>
 
@@ -731,8 +602,8 @@ margin, break-even and target price after all eBay fees.
   <h1 style="font-size:clamp(24px,4vw,32px)">About this calculator</h1>
 
   <section style="margin-top:22px">
-    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">About the “API” question</h2>
-    <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:0 0 10px;max-width:72ch">eBay doesn’t offer a public profit-calculator API — every calculator embeds eBay’s published fee tables and does the maths itself, which is what this page does. The tables below are eBay’s current published rates (checked 1 Dec 2026). If you later connect a real eBay account, the Finances API can reconcile actual payouts after a sale.</p>
+    <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">Where the rates come from</h2>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:0 0 10px;max-width:72ch">eBay doesn’t offer a public profit-calculator API — every calculator embeds eBay’s published fee tables and does the maths itself, which is what this page does. The tables below are eBay’s current published rates (checked 1 Dec 2026).</p>
   </section>
 
   <section style="margin-top:22px">
@@ -755,7 +626,7 @@ margin, break-even and target price after all eBay fees.
     <h2 style="font-size:17px;margin:0 0 8px;font-weight:900">Fee-change log</h2>
   <section class="card"  aria-labelledby="h-log">
     
-    <p class="hint">The cheapest trust feature there is — Investomatica keeps one; most rivals don’t. When eBay moves a rate, it lands here and the calculator updates the same day.</p>
+    <p class="hint">When eBay moves a rate, the change is recorded here and the calculator is updated to match.</p>
     <table class="log-table" aria-label="Recent eBay fee changes">
       <tbody>
         <tr><td>1 Sep 2026</td><td style="font-family:inherit;text-align:left;white-space:normal"><strong>UK Simple Delivery</strong> repriced by parcel size and value band for private sellers — £2.70 large letter up to £7.19 for 10–20kg (items under £75).</td></tr>
@@ -830,10 +701,7 @@ margin, break-even and target price after all eBay fees.
     returns:"Your expected loss from returns, spread over all sales: on a return you lose the outbound postage, packaging and any Promoted fee, while eBay refunds its selling fees."
   };
 
-  /* ---------- Config: backend endpoints (empty until Phase 2) ----------
-     The page runs fully without a backend. When the Supabase project
-     exists, filling these two values is the only change needed for the
-     data layer below to switch from this device to the API. */
+  /* ---------- Config: saved calculations stay on this device ---------- */
   var CONFIG = { SUPABASE_URL:"", SUPABASE_ANON_KEY:"", API_BASE:"" };
 
   /* ---------- Analytics: named events -> dataLayer (GA4-ready) ---------- */
@@ -1115,32 +983,6 @@ margin, break-even and target price after all eBay fees.
       : "Rates: eBay.com published seller fees, checked 1 Dec 2026. Store subscribers pay lower rates in the main categories — pick a Store tier in step 1 and the calculator uses them.";
   }
 
-  function feesData(){
-    function tiersJson(list){ return list.map(function(c){ return { category:c.name, fvf_tiers:c.tiers.map(function(t){ return { up_to: t[0]===Infinity ? null : t[0], rate: t[1] }; }) }; }); }
-    return {
-      generated_from: "the same tables this calculator uses",
-      checked: "2026-12-01",
-      source: "eBay published seller fees (UK & US)",
-      markets: {
-        UK: { currency:"GBP", private_seller_fvf: 0, per_order_fee: { up_to_10: 0.30, over_10: 0.40 }, regulatory_operating_fee: 0.0035, vat_on_fees: 0.20, categories: tiersJson(UK_CATS) },
-        US: { currency:"USD", per_order_fee: { up_to_10: 0.30, over_10: 0.40 }, international_fee: 0.0165, seller_level_adjustments: { top_rated_plus: -0.10, below_standard: 0.05, below_standard_high_inad: 0.06 }, categories: tiersJson(US_CATS) }
-      }
-    }
-  }
-  function renderFeesJson(){
-    $("feesJson").textContent = JSON.stringify(feesData(), null, 1).slice(0, 1500) + "\n  … (full table via the download button)";
-  }
-  function downloadFeesJson(){
-    var blob = new Blob([JSON.stringify(feesData(), null, 2)], { type:"application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "fees.json";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
-    $("feesMsg").textContent = "fees.json downloaded — the full UK & US tables, dated and sourced.";
-    track("fees_json_downloaded", {});
-  }
-
   function applyMarket(){
     document.querySelectorAll(".mp-btn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mp")===state.market ? "true" : "false"); });
     var isUK = state.market==="UK";
@@ -1157,7 +999,7 @@ margin, break-even and target price after all eBay fees.
     $("sellerHint").textContent = isUK
       ? "In the UK, who you are matters more than anything: private sellers pay no final value fee at all."
       : "US rates are for sellers without an eBay Store (Starter Store pays the same). Pick a Store tier and a seller level — both change the final value fee.";
-    buildCategories(); buildFeeTable(); renderFeesJson(); render(); renderShop();
+    buildCategories(); buildFeeTable(); render(); renderShop();
   }
 
   function setMarket(m){ state.market = m; applyMarket(); track("marketplace_changed", { marketplace:m }); }
@@ -1285,59 +1127,125 @@ margin, break-even and target price after all eBay fees.
     window.scrollTo({ top:0, behavior:"smooth" });
   }
 
-  /* ---------- Sold-price autofill (design preview, sample data) ---------- */
-  var DEMO = {
-    nike:   { label:"Nike Air Force 1 ’07 White, UK 9", median:64,  p25:52,  p75:78,  n:212, sell:0.71, postage:3.49, ukCat:"clothes", usCat:"shoes" },
-    iphone: { label:"iPhone 13, 128GB, unlocked",      median:287, p25:245, p75:320, n:486, sell:0.84, postage:0,    ukCat:"cameras", usCat:"most" },
-    lego:   { label:"LEGO Star Wars Millennium Falcon 75192 (UCS)", median:512, p25:460, p75:585, n:8, sell:0.63, postage:12.50, ukCat:"collect", usCat:"most" },
-    levis:  { label:"Vintage Levi’s 501 jeans, W32 L30", median:38, p25:25, p75:55, n:97, sell:0.41, postage:3.99, ukCat:"clothes", usCat:"most" }
-  };
-  var demoCurrent = null;
-  function gbp(v){ return (v<0?"−£":"£") + Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function runDemo(key){
-    var q = ($("demoQuery").value || "").toLowerCase();
-    if (!key){
-      if (q.indexOf("nike")>-1 || q.indexOf("air force")>-1) key = "nike";
-      else if (q.indexOf("iphone")>-1) key = "iphone";
-      else if (q.indexOf("lego")>-1 || q.indexOf("millennium")>-1 || q.indexOf("falcon")>-1) key = "lego";
-      else if (q.indexOf("levi")>-1 || q.indexOf("501")>-1) key = "levis";
-    }
-    var box = $("demoResult");
-    if (!key || !DEMO[key]){
-      demoCurrent = null;
-      track("sold_price_check", { matched:false });
-      box.innerHTML = '<div class="range-wrap"><p style="margin:0;font-size:14px">No sample data for that search in this preview — in the live build, any description or item ID queries eBay’s sold listings. Try one of the example chips above.</p></div>';
+  /* ---------- Link lookup: current listing details via the worker ---------- */
+  /* Paste an eBay link -> worker /item (eBay Browse API, active listings
+     only) -> title, current price, postage shown on the listing. Sold
+     prices were dropped 2026-12-03: eBay's public APIs do not return
+     them, and scraping eBay pages is blocked (HTTP 403 to server IPs).
+     The worker lives at ebay-sold-worker; it holds the eBay API keys
+     as Worker secrets — this page never sees them. */
+  var WORKER_URL = "https://ebay-sold-worker.athena-analytics.workers.dev";
+  var linkCurrent = null;
+  function fmtCur(v, currency){
+    var s = { GBP:"£", USD:"$", EUR:"€" }[currency] || (currency ? currency + " " : "");
+    return (v<0?"−":"") + s + Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function escHtml(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function linkMsg(html){
+    linkCurrent = null;
+    $("linkResult").innerHTML = '<div class="range-wrap">' + html + "</div>";
+  }
+  function linkError(kind){
+    var msgs = {
+      invalid: "That doesn’t look like an eBay link. Paste a full ebay.com or ebay.co.uk listing link — short links (ebay.us) that resolve to eBay are fine too.",
+      notEbay: "That’s not an eBay link — only ebay.com and ebay.co.uk links work. Short links that resolve to eBay are fine; anything else is invalid.",
+      noId: "Couldn’t find an eBay item number in that link. It may be a category or search page, not a listing — paste the link from the listing itself.",
+      notFound: "Couldn’t find that listing on eBay — it may have ended, or the link may be wrong. Check the link, or type the prices in manually below.",
+      notConfigured: "The link lookup isn’t set up yet — the worker still needs its eBay API keys. Type the prices in manually below for now.",
+      api: "eBay didn’t return that listing — try again in a moment, or type the prices in manually below.",
+      network: "Couldn’t reach the lookup service — check your connection, or type the prices in manually below."
+    };
+    track("link_lookup", { matched:false, error:kind });
+    linkMsg('<p style="margin:0;font-size:14px">' + (msgs[kind] || msgs.api) + "</p>");
+  }
+  async function runLinkLookup(){
+    var raw = ($("linkQuery").value || "").trim();
+    var box = $("linkResult");
+    if (!raw){
+      linkMsg('<p style="margin:0;font-size:14px">Paste an eBay listing link first.</p>');
       return;
     }
-    var d = DEMO[key]; demoCurrent = d;
-    track("sold_price_check", { matched:true });
-    var lo = Math.max(Math.floor(d.p25*0.75), 1), hi = Math.ceil(d.p75*1.25);
-    var span = hi - lo;
-    var fL = ((d.p25-lo)/span*100), fW = ((d.p75-d.p25)/span*100), mL = ((d.median-lo)/span*100);
-    var r = calc(d.median, d.postage);
-    var expected = r.profit * d.sell;
+    // Client-side validation before calling the worker: a URL whose host
+    // is clearly not eBay (and not a short link) is invalid straight away.
+    // Bare item numbers and anything that might be a short link go to the
+    // worker, which follows the redirect and validates the final host.
+    var looksUrl = /^(https?:\/\/)?[^\/\s]+\.[a-z]{2,}/i.test(raw);
+    var bareId = /^\d{9,13}$/.test(raw);
+    if (looksUrl && !bareId){
+      var host = "";
+      try { host = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw).hostname.toLowerCase(); }
+      catch (e) { linkError("invalid"); return; }
+      var okHost = /(^|\.)ebay\.(com|co\.uk)$/.test(host) || host === "ebay.us" ||
+        /^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd)$/.test(host);
+      if (!okHost){ linkError("notEbay"); return; }
+    } else if (!looksUrl && !bareId){
+      linkError("invalid"); return;
+    }
+    var btn = $("linkRun");
+    btn.disabled = true;
+    box.innerHTML = '<div class="range-wrap"><p style="margin:0;font-size:14px">Fetching the listing…</p></div>';
+    var site = state.market === "UK" ? "uk" : "com";
+    var d;
+    try {
+      var res = await fetch(WORKER_URL + "/item?url=" + encodeURIComponent(raw) + "&site=" + site);
+      d = await res.json();
+    } catch (e) {
+      btn.disabled = false;
+      linkError("network");
+      return;
+    }
+    btn.disabled = false;
+    if (!d || d.error){
+      var kind = "api";
+      if (d){
+        if (d.error === "invalid URL") kind = "invalid";
+        else if (d.error === "not an eBay link") kind = "notEbay";
+        else if (d.error === "no item id") kind = "noId";
+        else if (d.error === "listing not found") kind = "notFound";
+        else if (d.error === "not configured") kind = "notConfigured";
+      }
+      linkError(kind);
+      return;
+    }
+    linkCurrent = d;
+    track("link_lookup", { matched:true, site:d.site });
     var h = '<div class="range-wrap">';
-    h += '<div style="font-weight:800;font-size:15px">'+d.label+'</div>';
-    h += '<div class="range-track"><div class="range-fill" style="left:'+fL+'%;width:'+fW+'%"></div><div class="range-median" style="left:'+mL+'%"></div></div>';
-    h += '<div class="range-labels"><span>Low '+gbp(d.p25)+'</span><span class="mid">Median '+gbp(d.median)+'</span><span>High '+gbp(d.p75)+'</span></div>';
-    h += '<div class="range-meta">n = '+d.n+' sold in the last 90 days · sell-through '+Math.round(d.sell*100)+'% · typical postage buyers paid '+gbp(d.postage)+' · data as of 2 Dec 2026 (sample)</div>';
-    if (d.n < 10) h += '<div class="amber-note">Only '+d.n+' sales found — treat this as a rough guide, not a price.</div>';
-    h += '<div class="range-meta" style="color:var(--ink)">At the median price, with your costs from below: net profit <strong>'+gbp(r.profit)+'</strong> if it sells · expected profit allowing for sell-through: <strong>'+gbp(expected)+'</strong></div>';
-    h += '<div class="lookup-actions"><button type="button" class="btn btn-primary" id="demoUse">Use median '+gbp(d.median)+' as sale price</button>';
-    h += '<button type="button" class="text-link" data-use="'+d.p25+'">Use low</button><button type="button" class="text-link" data-use="'+d.p75+'">Use high</button></div>';
-    h += '</div>';
+    h += '<div style="font-weight:800;font-size:15px">' + escHtml(d.title || "eBay listing") + "</div>";
+    if (d.image) h += '<div style="margin-top:10px"><img src="' + escHtml(d.image) + '" alt="" style="max-width:120px;border-radius:10px"></div>';
+    h += '<div class="range-meta" style="color:var(--ink);font-size:15px">Current price: <strong>' + fmtCur(d.price, d.currency) + "</strong>" +
+      (d.condition ? " · " + escHtml(d.condition) : "") +
+      (d.isAuction ? " · auction — current bid" : "") + "</div>";
+    if (d.shippingCost != null){
+      h += '<div class="range-meta">Postage on the listing: <strong>' + fmtCur(d.shippingCost, d.shippingCurrency || d.currency) + "</strong>" +
+        (d.shippingService ? " (" + escHtml(d.shippingService) + ")" : "") + "</div>";
+    } else {
+      h += '<div class="range-meta">No postage shown on this listing — your postage stays as it is.</div>';
+    }
+    if (d.ended) h += '<div class="amber-note">This listing looks ended — the price shown may be its last listed price.</div>';
+    if (d.currency && ((state.market === "UK" && d.currency !== "GBP") || (state.market === "US" && d.currency !== "USD"))){
+      h += '<div class="amber-note">This listing is in ' + escHtml(d.currency) + " but your calculator is set to " + state.market +
+        ". Switch the marketplace above to match before using these details, or the fees will be wrong.</div>";
+    }
+    var r = calc(d.price, d.shippingCost != null ? d.shippingCost : num("shipCharged"));
+    h += '<div class="range-meta" style="color:var(--ink)">At this price, with your costs from below: net profit <strong>' + fmtCur(r.profit, d.currency) + "</strong></div>";
+    h += '<div class="lookup-actions"><button type="button" class="btn btn-primary" id="linkUse">Use these details</button>' +
+      (d.url ? '<a href="' + escHtml(d.url) + '" target="_blank" rel="noopener" class="text-link">View on eBay</a>' : "") + "</div>";
+    h += '<div class="range-meta">Source: eBay Browse API (current listing) · item ' + escHtml(d.itemId) + "</div>";
+    h += "</div>";
     box.innerHTML = h;
-    $("demoUse").addEventListener("click", function(){ applyDemoPrice(d.median); });
-    box.querySelectorAll("[data-use]").forEach(function(b){ b.addEventListener("click", function(){ applyDemoPrice(parseFloat(b.getAttribute("data-use"))); }); });
+    $("linkUse").addEventListener("click", applyLinkDetails);
   }
-  function applyDemoPrice(p){
-    if (!demoCurrent) return;
-    track("sold_price_applied", { price:p });
-    $("price").value = p.toFixed(2);
-    $("shipCharged").value = demoCurrent.postage.toFixed(2);
-    var catId = state.market==="UK" ? demoCurrent.ukCat : demoCurrent.usCat;
-    var sel = $("category");
-    for (var i=0;i<sel.options.length;i++){ if (sel.options[i].value===catId){ sel.value = catId; break; } }
+  function applyLinkDetails(){
+    if (!linkCurrent) return;
+    track("link_details_applied", { price:linkCurrent.price });
+    $("price").value = linkCurrent.price.toFixed(2);
+    if (linkCurrent.shippingCost != null){
+      $("shipCharged").value = linkCurrent.shippingCost.toFixed(2);
+    }
     render();
     document.getElementById("resultsCard").scrollIntoView({ behavior:"smooth", block:"start" });
   }
@@ -1399,31 +1307,8 @@ margin, break-even and target price after all eBay fees.
     if (btn.getAttribute("data-action")==="load") loadCalculation(btn.getAttribute("data-id"));
     if (btn.getAttribute("data-action")==="delete"){ var id = btn.getAttribute("data-id"); savedItems = savedItems.filter(function(x){ return x.id!==id; }); Store.saveAll(savedItems); renderSaved(); }
   });
-  $("demoRun").addEventListener("click", function(){ runDemo(null); });
-  $("demoQuery").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); runDemo(null); } });
-  document.querySelectorAll(".ex-chip").forEach(function(ch){
-    ch.addEventListener("click", function(){
-      var d = DEMO[ch.getAttribute("data-q")];
-      $("demoQuery").value = d.label;
-      runDemo(ch.getAttribute("data-q"));
-    });
-  });
-  $("feesDownload").addEventListener("click", downloadFeesJson);
-  $("llmsCopy").addEventListener("click", function(){
-    var txt = $("llmsTxt").textContent;
-    function done(){ $("llmsMsg").textContent = "Copied — ready to drop at the site root as llms.txt."; track("llms_txt_copied", {}); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ $("llmsMsg").textContent = "Copy was blocked by the browser — use Download instead."; });
-    else { $("llmsMsg").textContent = "Copy is not available here — use Download instead."; }
-  });
-  $("llmsDownload").addEventListener("click", function(){
-    var blob = new Blob([$("llmsTxt").textContent], { type:"text/plain" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "llms.txt";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
-    track("llms_txt_downloaded", {});
-  });
+  $("linkRun").addEventListener("click", function(){ runLinkLookup(); });
+  $("linkQuery").addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); runLinkLookup(); } });
   $("logToggle").addEventListener("click", function(){
     var extra = document.querySelector(".log-extra");
     var open = extra.classList.toggle("hidden") === false;
@@ -1438,7 +1323,7 @@ margin, break-even and target price after all eBay fees.
     btn.querySelector(".star").textContent = saved ? "★" : "☆";
     var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
     $("saveToolMsg").textContent = saved
-      ? "Now press " + (isMac ? "⌘ + D" : "Ctrl + D") + " to finish bookmarking this page. (This click is a tracked analytics event — the bookmark proxy described under Measurement.)"
+      ? "Now press " + (isMac ? "⌘ + D" : "Ctrl + D") + " to finish bookmarking this page."
       : "";
   });
   $("mobileSee").addEventListener("click", function(){
@@ -1451,7 +1336,7 @@ margin, break-even and target price after all eBay fees.
     $("tabAdvanced").setAttribute("aria-selected", advanced ? "true" : "false");
     $("panelAdvanced").classList.toggle("hidden", !advanced);
     if (advanced) track("advanced_mode_opened", {});
-    if (advanced){ var q = $("demoQuery"); if (q) q.focus(); }
+    if (advanced){ var q = $("linkQuery"); if (q) q.focus(); }
   }
   $("tabStandard").addEventListener("click", function(){ setMode(false); });
   $("tabAdvanced").addEventListener("click", function(){ setMode(true); });
@@ -1465,13 +1350,11 @@ margin, break-even and target price after all eBay fees.
     if (h === "#about") view = "about";
     else if (h === "#saved") view = "saved";
     else if (h === "#tools") view = "tools";
-    else if (h === "#more") view = "more";
     if (view === "about") track("fee_table_viewed", { marketplace: state.market });
     $("viewCalc").classList.toggle("hidden", view !== "calc");
     $("viewAbout").classList.toggle("hidden", view !== "about");
     $("viewSaved").classList.toggle("hidden", view !== "saved");
     $("viewTools").classList.toggle("hidden", view !== "tools");
-    $("viewMore").classList.toggle("hidden", view !== "more");
     var mb = $("mobileBar");
     if (mb) mb.style.display = view === "calc" ? "" : "none";
     if (view !== currentView) window.scrollTo(0, 0);
