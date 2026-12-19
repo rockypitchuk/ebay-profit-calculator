@@ -1379,5 +1379,92 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
   syncView();
 })();
 </script>
+
+<!-- SellerBench feedback -->
+<style>
+.sb-fb-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#FF5C1A;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:600 14.5px/1 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(28,25,23,.28)}
+.sb-fb-btn:hover{background:#e64e12}
+.sb-fb-btn:focus-visible,.sb-fb-panel button:focus-visible,.sb-fb-panel select:focus-visible,.sb-fb-panel textarea:focus-visible,.sb-fb-panel input:focus-visible{outline:3px solid #1C1917;outline-offset:2px}
+.sb-fb-panel{position:fixed;right:16px;bottom:70px;z-index:9999;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto;background:#FAF7F2;color:#1C1917;border:1px solid #E7DFD2;border-radius:16px;box-shadow:0 18px 48px rgba(28,25,23,.30);padding:18px;font:15px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sb-fb-panel[hidden]{display:none}
+.sb-fb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+.sb-fb-head h2{font-size:18px;margin:0}
+.sb-fb-close{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:#1C1917;padding:2px 6px}
+.sb-fb-sub{color:#6B6257;font-size:13.5px;margin:0 0 12px}
+.sb-fb-panel label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px}
+.sb-fb-panel select,.sb-fb-panel textarea,.sb-fb-panel input{width:100%;box-sizing:border-box;background:#fff;border:1px solid #D8CDBB;border-radius:10px;padding:10px 11px;font:inherit;font-size:14.5px;color:#1C1917}
+.sb-fb-panel textarea{min-height:96px;resize:vertical}
+.sb-fb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sb-fb-actions{display:flex;gap:10px;margin-top:16px}
+.sb-fb-send{flex:1;background:#FF5C1A;color:#fff;border:0;border-radius:10px;padding:12px;font:600 15px inherit;cursor:pointer}
+.sb-fb-send:hover{background:#e64e12}
+.sb-fb-copy{flex:1;background:#fff;color:#1C1917;border:1px solid #D8CDBB;border-radius:10px;padding:12px;font:600 15px inherit;cursor:pointer}
+.sb-fb-note{font-size:12.5px;color:#6B6257;margin:10px 0 0}
+.sb-fb-status{font-size:13.5px;margin:10px 0 0;min-height:1em}
+@media(max-width:560px){.sb-fb-btn{right:12px;bottom:84px;padding:10px 15px;font-size:14px}.sb-fb-panel{right:12px;bottom:134px;width:calc(100vw - 24px);max-height:calc(100vh - 150px)}.sb-fb-row{grid-template-columns:1fr}}
+@media print{.sb-fb-btn,.sb-fb-panel{display:none!important}}
+</style>
+<button type="button" class="sb-fb-btn" id="sbFbBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sbFbPanel">&#128172; Feedback</button>
+<section class="sb-fb-panel" id="sbFbPanel" role="dialog" aria-modal="false" aria-labelledby="sbFbTitle" hidden>
+  <div class="sb-fb-head"><h2 id="sbFbTitle">Feedback: eBay profit calculator</h2><button type="button" class="sb-fb-close" id="sbFbClose" aria-label="Close feedback panel">&times;</button></div>
+  <p class="sb-fb-sub">Spotted a bug or a wrong fee? Tell us and we will fix it.</p>
+  <label for="sbFbType">Type</label>
+  <select id="sbFbType">
+    <option value="Bug">Bug</option>
+    <option value="Wrong fee or rate">Wrong fee or rate</option>
+    <option value="Feature request">Feature request</option>
+    <option value="Other">Other</option>
+  </select>
+  <label for="sbFbMsg">Your feedback</label>
+  <textarea id="sbFbMsg" placeholder="What happened, or what would help?" required></textarea>
+  <div class="sb-fb-row">
+    <div><label for="sbFbName">Name (optional)</label><input id="sbFbName" type="text" autocomplete="name"></div>
+    <div><label for="sbFbEmail">Email (optional)</label><input id="sbFbEmail" type="email" autocomplete="email"></div>
+  </div>
+  <div class="sb-fb-actions">
+    <button type="button" class="sb-fb-send" id="sbFbSend">Send feedback</button>
+    <button type="button" class="sb-fb-copy" id="sbFbCopy">Copy feedback</button>
+  </div>
+  <p class="sb-fb-status" id="sbFbStatus" role="status" aria-live="polite"></p>
+  <p class="sb-fb-note">Send opens a prefilled GitHub issue for this calculator in a new tab — you may need a free GitHub account to submit it. No account? Use Copy feedback and paste it wherever suits you.</p>
+</section>
+<script>
+(function(){
+  var btn=document.getElementById('sbFbBtn'),panel=document.getElementById('sbFbPanel'),
+      close=document.getElementById('sbFbClose'),status=document.getElementById('sbFbStatus');
+  function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');document.getElementById('sbFbMsg').focus();}
+  function shut(){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}
+  btn.addEventListener('click',function(){panel.hidden?open():shut();});
+  close.addEventListener('click',shut);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)shut();});
+  function build(){
+    var type=document.getElementById('sbFbType').value,
+        msg=document.getElementById('sbFbMsg').value.trim(),
+        name=document.getElementById('sbFbName').value.trim(),
+        email=document.getElementById('sbFbEmail').value.trim();
+    if(!msg){status.textContent='Please write your feedback first.';document.getElementById('sbFbMsg').focus();return null;}
+    var title='[Feedback] '+type+': '+msg.split('\n')[0].slice(0,80);
+    var body='**Type:** '+type+'\n\n**Calculator:** eBay profit calculator\n**Page:** '+location.href+'\n\n**Feedback:**\n'+msg;
+    if(name)body+='\n\n**Name:** '+name;
+    if(email)body+='\n**Email:** '+email;
+    return {title:title,body:body};
+  }
+  document.getElementById('sbFbSend').addEventListener('click',function(){
+    var f=build();if(!f)return;
+    var url='https://github.com/rockypitchuk/ebay-profit-calculator/issues/new?title='+encodeURIComponent(f.title)+'&body='+encodeURIComponent(f.body);
+    window.open(url,'_blank','noopener');
+    status.textContent='Opened a prefilled GitHub issue in a new tab — press Submit there to send it.';
+  });
+  document.getElementById('sbFbCopy').addEventListener('click',function(){
+    var f=build();if(!f)return;
+    var text=f.title+'\n\n'+f.body;
+    function done(){status.textContent='Feedback copied — paste it wherever suits you.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+    else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){status.textContent='Copy failed — select the text in the box and copy it manually.';}ta.remove();}
+  });
+})();
+</script>
+<!-- /SellerBench feedback -->
 </body>
 </html>
