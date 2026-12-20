@@ -1431,7 +1431,7 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
     <button type="button" class="sb-fb-copy" id="sbFbCopy">Copy feedback</button>
   </div>
   <p class="sb-fb-status" id="sbFbStatus" role="status" aria-live="polite"></p>
-  <p class="sb-fb-note">Send opens a prefilled GitHub issue for this calculator in a new tab — you may need a free GitHub account to submit it. No account? Use Copy feedback and paste it wherever suits you.</p>
+  <p class="sb-fb-note">Send emails your feedback straight to us — no account needed. Prefer your own email? Use Copy feedback and paste it wherever suits you.</p>
 </section>
 <script>
 (function(){
@@ -1452,13 +1452,17 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
     var body='**Type:** '+type+'\n\n**Calculator:** eBay profit calculator\n**Page:** '+location.href+'\n\n**Feedback:**\n'+msg;
     if(name)body+='\n\n**Name:** '+name;
     if(email)body+='\n**Email:** '+email;
-    return {title:title,body:body};
+    return {title:title,body:body,tool:'eBay profit calculator',type:type,message:msg,page:location.href,name:name,email:email};
   }
   document.getElementById('sbFbSend').addEventListener('click',function(){
     var f=build();if(!f)return;
-    var url='https://github.com/rockypitchuk/ebay-profit-calculator/issues/new?title='+encodeURIComponent(f.title)+'&body='+encodeURIComponent(f.body);
-    window.open(url,'_blank','noopener');
-    status.textContent='Opened a prefilled GitHub issue in a new tab — press Submit there to send it.';
+    var sendBtn=document.getElementById('sbFbSend');
+    sendBtn.disabled=true;status.textContent='Sending…';
+    fetch('https://sellerbench-email.athena-analytics.workers.dev/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:f.tool,type:f.type,message:f.message,page:f.page,name:f.name,email:f.email})})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok||!d.ok)throw new Error('send failed');});})
+      .then(function(){status.textContent='Thanks — feedback sent.';document.getElementById('sbFbMsg').value='';})
+      .catch(function(){status.textContent='Sorry, sending failed. Please use Copy feedback and paste it wherever suits you.';})
+      .finally(function(){sendBtn.disabled=false;});
   });
   document.getElementById('sbFbCopy').addEventListener('click',function(){
     var f=build();if(!f)return;
