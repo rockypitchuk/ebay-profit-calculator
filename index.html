@@ -1153,7 +1153,7 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
      them, and scraping eBay pages is blocked (HTTP 403 to server IPs).
      The worker lives at ebay-sold-worker; it holds the eBay API keys
      as Worker secrets — this page never sees them. */
-  var WORKER_URL = "https://ebay-sold-worker.athena-analytics.workers.dev";
+  var WORKER_URL = "https://sellerbench.athena-analytics.workers.dev";
   var linkCurrent = null;
   function fmtCur(v, currency){
     var s = { GBP:"£", USD:"$", EUR:"€" }[currency] || (currency ? currency + " " : "");
