@@ -278,7 +278,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .site-head .head-nav a{color:#1C1917;font-weight:600;font-size:14.5px;text-decoration:none;padding:10px;border-radius:10px;white-space:nowrap}
 .site-head .head-nav a:hover{background:#F2EBE0}
 .site-head .head-nav a[aria-current="page"]{color:#BC3F0A}
-@media(max-width:760px){.site-head .in{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;row-gap:2px}.site-head .head-nav{order:3;flex-basis:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}.site-head .head-nav::-webkit-scrollbar{display:none}.site-head .head-nav a{padding:7px 8px;font-size:13.5px}.site-head .wordmark{font-size:17px}.site-head .wordmark svg{width:28px;height:28px}}
+.site-head .nav-toggle{display:none;margin-left:auto;background:none;border:1px solid #E6DCCB;border-radius:10px;padding:10px 11px;cursor:pointer;flex-direction:column;gap:5px}.site-head .nav-toggle span{display:block;width:20px;height:2px;background:#1C1917;border-radius:2px}
+@media(max-width:760px){.site-head .in{position:relative}.site-head .nav-toggle{display:flex}.site-head .head-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid #E6DCCB;box-shadow:0 14px 28px rgba(28,25,23,.12);padding:8px 14px 14px}.site-head .head-nav.open{display:flex}.site-head .head-nav a{padding:12px 10px;font-size:16px;border-radius:10px}.site-head .wordmark{font-size:17px}.site-head .wordmark svg{width:28px;height:28px}}
 @media(max-width:420px){.site-head .head-nav a{padding:8px 4px;font-size:12.5px}.site-head .in{gap:8px;padding:0 12px}}
 </style>
 <script type="application/ld+json">
@@ -304,7 +305,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-head">
   <div class="in">
     <a class="wordmark" href="https://sellerbench.co.uk/" aria-label="SellerBench home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 18h36"/><path d="M14 28h36"/></g><rect x="9" y="36" width="46" height="7" rx="3.5" fill="#FF5C1A"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M17 43v10"/><path d="M47 43v10"/></g></svg><span>Seller<span class="bench">Bench</span></span></a>
-    <nav class="head-nav" aria-label="Main"><a href="https://sellerbench.co.uk/#tools">Tools</a><a href="https://sellerbench.co.uk/ebay-profit-calculator/" aria-current="page">eBay</a><a href="https://sellerbench.co.uk/amazon-fba-calculator/">Amazon</a><a href="https://sellerbench.co.uk/guides.html">Guides</a><a href="https://sellerbench.co.uk/suggest.html">Suggest</a><a href="https://sellerbench.co.uk/suppliers.html">Suppliers</a><a href="https://sellerbench.co.uk/about.html">About</a></nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="head-nav" id="main-nav" aria-label="Main"><a href="https://sellerbench.co.uk/#tools">Tools</a><a href="https://sellerbench.co.uk/ebay-profit-calculator/" aria-current="page">eBay</a><a href="https://sellerbench.co.uk/amazon-fba-calculator/">Amazon</a><a href="https://sellerbench.co.uk/guides.html">Guides</a><a href="https://sellerbench.co.uk/suggest.html">Suggest</a><a href="https://sellerbench.co.uk/suppliers.html">Suppliers</a><a href="https://sellerbench.co.uk/about.html">About</a></nav>
   </div>
 </header>
 
@@ -1477,5 +1478,5 @@ Board game, 22.50, 8.00, 3.10, 2.99</textarea>
 })();
 </script>
 <!-- /SellerBench feedback -->
-</body>
+<script>document.querySelectorAll('.nav-toggle').forEach(function(b){var n=document.getElementById('main-nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})})});</script></body>
 </html>
