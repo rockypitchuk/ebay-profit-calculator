@@ -101,8 +101,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .money{position:relative}
   .money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
   .money input{padding-left:27px;font-family:var(--mono);font-weight:500;font-size:16px}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row2>.field{display:flex;flex-direction:column}.row2>.field>.money{margin-top:auto}
-  @media (max-width:480px){.row2{grid-template-columns:1fr}}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.row2>.field{display:flex;flex-direction:column;margin-bottom:14px}.row2>.field>label{min-height:37px;align-items:flex-end}.row2>.field>.money{margin-top:0}
+  @media (max-width:480px){.row2{grid-template-columns:1fr}.row2>.field>label{min-height:0}}
   .toggle{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:11px 13px;margin-bottom:10px;cursor:pointer}
   .toggle input{width:20px;height:20px;margin-top:1px;accent-color:var(--brand);flex:none}
   .toggle b{font-size:13.5px;display:block}
@@ -398,11 +398,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="productName">Product name</label>
           <input type="text" id="productName" maxlength="80" placeholder="e.g. Vintage denim jacket" autocomplete="off">
         </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
-          <button type="button" id="saveCalcBtn" class="btn btn-primary">Save calculation</button>
-          <span class="save-msg" id="saveMsg" aria-live="polite"></span>
-        </div>
-
         <div class="row2">
           <div class="field">
             <label for="price">Item sale price</label>
@@ -447,6 +442,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label for="otherCosts">Other costs <span class="why">labels, fuel…</span></label>
             <div class="money"><span class="cur">£</span><input type="number" id="otherCosts" inputmode="decimal" min="0" step="0.01" value="0"></div>
           </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px">
+          <button type="button" id="saveCalcBtn" class="btn btn-primary">Save calculation</button>
+          <span class="save-msg" id="saveMsg" aria-live="polite"></span>
         </div>
       </section>
 
